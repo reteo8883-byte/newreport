@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b6e4f">
+<meta name="application-name" content="Work Report">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Work Report">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Daily Work Report · FR-MO-71 rev.B</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -10,7 +19,7 @@
 :root{--ink:#1d2b26;--mut:#66736d;--bg:#f3f1ea;--card:#fff;--line:#d9d5c7;--g:#0b6e4f;--gl:#e3f1ec;--ot:#b8741a;--red:#b3261e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Sarabun,system-ui,sans-serif}
-header{background:var(--g);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header{padding-top:max(12px,env(safe-area-inset-top))!important;background:var(--g);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 header h1{margin:0;font-size:18px;letter-spacing:.2px}
 header small{opacity:.8;display:block;font-weight:400;font-size:12px}
 header label{font-size:12px;opacity:.9}
@@ -86,6 +95,7 @@ td input,td select{width:100%}
 <body>
 <header>
   <h1>Daily Work Report <small>FR-MO-71 rev.B · รายงานการทำงานประจำวัน</small></h1>
+  <button class="b s" id="inst" type="button" style="display:none;padding:5px 10px;font-size:13px">📲 ติดตั้งแอป</button>
   <label>PIN (เมื่อจำเป็น)<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••"></label>
 </header>
 <div id="conn" style="padding:8px 16px;font-size:13px;background:#fff3d6;color:#8a5a00">กำลังเชื่อมต่อเซิร์ฟเวอร์…</div>
@@ -488,6 +498,21 @@ async function init() {
 function fail(e) { const c = $('#conn'); c.style.background = '#fde4e1'; c.style.color = '#b3261e'; c.innerHTML = '✗ เชื่อมต่อไม่สำเร็จ: <b>' + esc(e.message || e) + '</b> &nbsp;<button class="b s" id="retry">ลองใหม่</button>'; $('#retry').onclick = () => init().catch(fail); }
 init().catch(fail);
 $('#emp').addEventListener('focus', () => { if (!M.emp.length && !/กำลัง/.test($('#conn').textContent)) init().catch(fail); });
+/* ---------- ติดตั้งเป็นแอปบนมือถือ (PWA) ---------- */
+(function () {
+  const btn = $('#inst'), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let ev = null;
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !GS) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (standalone) return;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; btn.style.display = ''; });
+  addEventListener('appinstalled', () => { btn.style.display = 'none'; toast('ติดตั้งแอปเรียบร้อย'); });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) btn.style.display = '';
+  btn.onclick = async () => {
+    if (ev) { ev.prompt(); await ev.userChoice; ev = null; btn.style.display = 'none'; }
+    else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) alert('iPhone/iPad: เปิดด้วย Safari แล้วกดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) > "เพิ่มไปยังหน้าจอโฮม"');
+    else alert('เปิดเมนูของเบราว์เซอร์ (⋮) แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"');
+  };
+})();
 window.__ready = init;
 </script>
 </body>
