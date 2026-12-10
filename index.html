@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Work Report · FR-MO-71 rev.B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2b26;--mut:#66736d;--bg:#f3f1ea;--card:#fff;--line:#d9d5c7;--g:#0b6e4f;--gl:#e3f1ec;--ot:#b8741a;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Sarabun,system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:18px;letter-spacing:.2px}
+header small{opacity:.8;display:block;font-weight:400;font-size:12px}
+header label{font-size:12px;opacity:.9}
+header input{width:110px;padding:5px 8px;border-radius:6px;border:0;margin-left:6px}
+nav{display:flex;gap:2px;padding:0 12px;background:#0a5c42}
+nav button{background:none;border:0;color:#cfe6dd;padding:10px 14px;font:inherit;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:#f2c14e;font-weight:700}
+main{max-width:1200px;margin:0 auto;padding:14px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+input,select,textarea{font:inherit;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:var(--g)}
+button.b{background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.b.s{background:#fff;color:var(--g);border:1px solid var(--g)}
+button.b.d{background:#fff;color:var(--red);border:1px solid var(--red)}
+button.b:disabled{opacity:.5;cursor:wait}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--gl);text-align:left;padding:6px;white-space:nowrap;font-weight:600}
+td{padding:3px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input,td select{width:100%}
+.w-s{min-width:64px}.w-m{min-width:96px}.w-l{min-width:190px}
+.tot{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;margin-top:10px}
+.tot span b{font-size:20px;color:var(--g)}.tot .o b{color:var(--ot)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#eee}
+.chip.open{background:#fff3d6;color:#8a5a00}.chip.checked{background:#dcebff;color:#1b4f9c}.chip.approved{background:#d8f0e2;color:#0b6e4f}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;display:none;max-width:90%;z-index:9}
+#toast.err{background:var(--red)}
+.mut{color:var(--mut);font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.w-t{min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+#pop{position:fixed;z-index:30;display:none;background:#fff;border:1px solid var(--g);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#pop div{padding:8px 10px;border-bottom:1px solid #eee;cursor:pointer;font-size:14px;line-height:1.3}
+#pop div:last-child{border-bottom:0}
+#pop div.on,#pop div:hover{background:var(--gl)}
+#pop b{color:var(--g)}#pop small{display:block;color:var(--mut);font-size:12px}
+#pop mark{background:#ffe9a8;color:inherit;border-radius:2px}
+@media(max-width:720px){
+ body{font-size:16px}
+ #pop div{padding:12px 12px;font-size:16px}
+ input,select,textarea{font-size:16px;min-height:44px}
+ header{padding:10px 12px}header h1{font-size:16px}header input{width:90px}
+ nav{padding:0;overflow-x:auto}nav button{flex:1;padding:12px 8px;white-space:nowrap;font-size:14px}
+ main{padding:10px}.card{padding:12px}
+ .row{gap:10px}.row>.f{flex:1 1 100%}.row>.f input,.row>.f select{width:100%}
+ #emp{width:100%!important}
+ #lt thead{display:none}
+ #lt,#lt tbody{display:block}
+ #lt tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px;background:#fbfaf6}
+ #lt td{display:block;border:0;padding:0;min-width:0}
+ #lt td::before{content:attr(data-label);display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+ #lt td:nth-child(1){grid-column:1/-1;font-weight:700;color:var(--g)}#lt td:nth-child(1)::before{content:'รายการที่ ';display:inline}
+ #lt td:nth-child(4),#lt td:nth-child(5),#lt td:nth-child(14){grid-column:1/-1}
+ #lt td:nth-child(13){align-self:end;font-size:18px;font-weight:700;text-align:left}
+ #lt td:nth-child(14)::before{display:none}
+ #lt td button{width:100%;min-height:40px}
+ #lt .w-s,#lt .w-m,#lt .w-l{min-width:0}
+ #add,#save{width:100%;min-height:48px;font-size:17px}
+ .tot{justify-content:space-between;gap:8px}
+ #dt td,#mt td,#dt th,#mt th{padding:6px 5px;font-size:13px}
+ #dt button{min-height:38px}
+ #conn{padding:8px 12px!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Daily Work Report <small>FR-MO-71 rev.B · รายงานการทำงานประจำวัน</small></h1>
+  <label>PIN (เมื่อจำเป็น)<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••"></label>
+</header>
+<div id="conn" style="padding:8px 16px;font-size:13px;background:#fff3d6;color:#8a5a00">กำลังเชื่อมต่อเซิร์ฟเวอร์…</div>
+<nav id="tabs"><button data-t="t1" class="on">บันทึกงาน</button><button data-t="t2">รายงานประจำวัน</button><button data-t="t3">สรุปรายเดือน</button></nav>
+<main>
+<section id="t1" class="on">
+  <div class="card"><div class="row">
+    <div class="f">รหัสพนักงาน (พิมพ์เฉพาะตัวเลข)<input id="emp" inputmode="numeric" maxlength="5" placeholder="เช่น 00899" autocomplete="off" style="width:170px;font-size:18px;font-weight:700"></div><div class="f">ชื่อพนักงาน<b id="ename" style="font-size:16px;color:var(--mut);min-height:24px;line-height:32px">—</b></div>
+    <div class="f">วันที่<input id="date" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป" autocomplete="off" style="width:130px"></div>
+    <div class="f">ประเภทวัน<select id="dtype"><option value="N">วันทำงานปกติ</option><option value="H">วันหยุด</option></select></div>
+    <div class="f">สถานะ<span id="st" class="chip open">ใหม่</span></div>
+  </div></div>
+  <div class="card">
+    <div class="tw"><table id="lt"><thead><tr>
+      <th>#</th><th>Request No.</th><th>Mold No.</th><th>Work Code</th><th>Work detail</th><th>START</th><th>END</th><th>REST (นาที)</th><th>Auto run (H)</th><th>Cat.</th><th>OT START</th><th>OT END</th><th>Man (H)</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="b s" id="add">+ เพิ่มรายการ</button></div>
+    <div class="tot"><span>Man Work <b id="tm">0</b> H</span><span>Auto run <b id="ta">0</b> H</span><span class="o">OT <b id="to">0</b> h</span></div>
+  </div>
+  <div class="card"><div class="row">
+    <div class="f" style="flex:2;min-width:220px">Remark<input id="remark"></div>
+    <div class="f">Quality<select id="q"><option value="ok">OK</option><option value="ng">NG</option></select></div>
+    <div class="f" style="flex:1;min-width:160px">Quality note<input id="qn"></div>
+    <div class="f">Safety<select id="s"><option value="ok">OK</option><option value="ng">NG</option></select></div>
+    <div class="f" style="flex:1;min-width:160px">Safety note<input id="sn"></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="b" id="save">บันทึกรายงาน</button><span class="mut" id="hint">บันทึกซ้ำวันเดิมได้ ระบบจะแทนที่ข้อมูลเดิม</span></div></div>
+</section>
+<section id="t2">
+  <div class="card"><div class="row"><div class="f">วันที่<input id="d2" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป" autocomplete="off" style="width:130px"></div><button class="b s" id="r2">โหลดรายงาน</button><span class="mut" id="c2"></span></div></div>
+  <div class="card tw"><table id="dt"><thead><tr><th>พนักงาน (รหัส · ชื่อ)</th><th>รายการ</th><th class="num">Man (H)</th><th class="num">OT (h)</th><th>สถานะ</th><th>ผู้ตรวจ</th><th>ผู้อนุมัติ</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+<section id="t3">
+  <div class="card"><div class="row"><div class="f">เดือน<input id="mo" inputmode="numeric" maxlength="6" placeholder="ดดปปปป" autocomplete="off" style="width:110px"></div><div class="f">พนักงาน<select id="e3"><option value="">ทุกคน (ต้องใช้ PIN ถ้าเปิดสิทธิ์)</option></select></div><button class="b s" id="r3">ดูสรุป</button></div></div>
+  <div class="card tw"><table id="mt"><thead><tr><th>พนักงาน (รหัส · ชื่อ)</th><th class="num">วันที่บันทึก</th><th class="num">Man (H)</th><th class="num">Auto (H)</th><th class="num">OT (h)</th><th>ตรวจ/อนุมัติ</th><th>ชั่วโมงตามกลุ่มงาน</th></tr></thead><tbody></tbody></table></div>
+</section>
+</main>
+<div id="toast"></div>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbweftvBhRCKrZxdntp-eFFm2hAajfaViN0WSeIqti-sTDrGXpECA8H4O8zYrnsmMEwh1A/exec';   // URL ของ Web app (ลงท้าย /exec)
+const KEY = 'dw-f8nsz0ce';                  // ต้องตรงกับ KEY ใน Code.gs
+
+/* ข้อมูลสำรอง (คัดจาก Code.gs) ใช้เมื่อเชื่อมต่อเซิร์ฟเวอร์ไม่ได้ */
+const FB_EMP = [{"c":"NISM-00800","n":"SURIYA SAWANKATAT","s":"Control"},{"c":"NISM-00320","n":"KONGSAK SOKPHA","s":"Control Repair"},{"c":"NISM-00621","n":"CHESTTAPONG KESORNSOI","s":"PM"},{"c":"NISM-00643","n":"SONGAMNAJ POLSIMMA","s":"Control Repair"},{"c":"NISM-00749","n":"SARAWUT BOONNU","s":"Repair Team 1"},{"c":"NISM-00750","n":"SAIFON MATARACH","s":"Document"},{"c":"NISM-00870","n":"MONTREE PATTHUM","s":"CAM & W/C"},{"c":"NISM-00893","n":"NATTHAPOL SAWAENGJAN","s":"NISM-T3"},{"c":"NISM-00898","n":"PRAMUAL SUEBKEN","s":"Repair Team 3"},{"c":"NISM-00899","n":"KABUAN KENPROM","s":"CAM & M/C"},{"c":"NISM-00962","n":"MONTREE KANTHAD","s":"Repair Team 3"},{"c":"NISM-00907","n":"THEERASAK HORM-ON","s":"CAM & M/C"},{"c":"NISM-01064","n":"THEERASAK SOMTHES","s":"NISM-T3"},{"c":"NISM-01174","n":"NIKON PUNLA","s":"PM"},{"c":"NISM-01246","n":"PURIPAT KRAIMAROENG","s":"Repair Team 2"},{"c":"NISM-01315","n":"SUPAT BOONLUECHA","s":"Repair Team 2"},{"c":"NISM-01545","n":"SAKARIN SAWASDEE","s":"Interpreter"},{"c":"NISM-01647","n":"MANEERAT JENKHANOP","s":"Document"},{"c":"NISM-01612","n":"SUTHAT KAMJADPHAI","s":"Repair Team 1"},{"c":"NISM-01627","n":"DARARAT SIRIWAN","s":"Document"},{"c":"NISM-01626","n":"WEERAYUT SAENMAHACHAI","s":"Repair Team 3"},{"c":"NISM-01639","n":"APIWAT KERDSUK","s":"PM"},{"c":"NISM-01741","n":"SITTHICHAI RITPEAM","s":"CAM & M/C"},{"c":"NISM-01742","n":"CHALERMSAK PUPRONGSORN","s":"Repair Team 1"},{"c":"NISM-02027","n":"SOMMART KONGCHANA","s":"CAM & W/C"},{"c":"NISM-02103","n":"SOMSAK KOBKLANG","s":"Control O/S & Cad"},{"c":"NISM-02129","n":"THANCHANOK SRILOU","s":"Control O/S & Cad"}], FB_CUST = ["CARRIER AIR CONDITIONING","DAIKIN","MACO","MCP","GENERAL AIR CONDITIONING MANUFACTURING","DENSO","HIGHLY MARELLI","MCCT","SHARP AIR","SHARP MICRO","SHARP REFRIGERATOR","KOITO","MAHLE Thermal and Fluid Systems (Thailand)","MTAT","SIAM VALEO","T-RAD","SUZUKI","JOYSON-TOA SAFETY SYSTEMS","ABLE PROGRESS","SANDEN","SAIJO DENKI / SIAM DENSHO","PANASONIC ( MOTER)","MINEBEA","USUI","MISUBA","HITACHI","SANEI","IHARA","OSAKA","YORK","SIAM CALSONIC","KOHBUNSHI / NISSHINBO","ZIEHL ABEGG","SNC CREATIVITY ANTHOLOGY","KANAYAMA","MAZDA","ALLIANCELS","MAYEKAWA","3AC","OGAWA ASIA","NISSHINBO (MOLD TRY)"], FB_MOLD = [[0,"CTCX0009"],[0,"CTCX0010"],[0,"CTCX0011"],[0,"CTCX0029"],[0,"CTCX0030"],[0,"CTCX0031"],[0,"CTCX0041"],[0,"CTCX0042"],[0,"CTCX0043"],[0,"CTCX0055"],[0,"CTCX0056"],[0,"CTCX0059"],[0,"CTCX0061"],[0,"CTCX0063"],[0,"CTCX0064"],[0,"CTCX0072"],[0,"CTCX0076"],[0,"CTCX0078"],[0,"CTCX0079"],[0,"CTCX0080"],[0,"CTCX0081"],[0,"CTCJ0085"],[0,"CTCJ0086"],[0,"CTCJ0087"],[0,"CTCJ0088"],[0,"CTCJ0089"],[0,"CTCJ0090"],[0,"CTCJ0091"],[0,"CTCJ0092"],[0,"CTCJ0093"],[0,"CTCJ0094"],[0,"CTCJ0095"],[0,"CTCJ0096"],[0,"CTCX0097"],[0,"CTCX0098"],[0,"CTCX0107"],[0,"CTCX0108"],[0,"CTCX0112"],[0,"CTCX0113"],[0,"CTCX0115"],[0,"CTCX0116"],[0,"CTCX0118"],[0,"CTCX0121"],[0,"CTCX0123"],[0,"CTCX0124"],[0,"CTCX0126"],[0,"CTCX0127"],[0,"CTCX0131"],[0,"CTCX0132"],[0,"CTCX0133"],[0,"CTCJ0135"],[0,"CTCJ0136"],[0,"CTCX0137"],[0,"CTCX0138"],[0,"CTCX0139"],[0,"CTCX0140"],[0,"CTCX0141"],[0,"CTCX0142"],[0,"CTCX0143"],[0,"CTCX0144"],[0,"CTCX0146"],[0,"CTCX0147"],[0,"CTCX0149"],[0,"CTCX0150"],[0,"CTCX0159"],[0,"CTCX0164"],[0,"CTCX0165"],[0,"CTCX0166"],[0,"CTCX0168"],[0,"CTCX0169"],[0,"CTCX0172"],[0,"CTCX0175"],[0,"CTCX0176"],[0,"CTCX0177"],[0,"CTCX0180"],[0,"CTCX0185"],[0,"CTCX0186"],[0,"CTCX0187"],[0,"CTCX0188"],[0,"CTCX0189"],[0,"CTCX0190"],[0,"CTCX0191"],[0,"CTCX0192"],[0,"CTCX0193"],[0,"CTCX0194"],[0,"CTCX0195"],[0,"CTCX0196"],[0,"CTCX0197"],[0,"CTCX0198"],[0,"CTCX0199"],[0,"CTCX0200"],[0,"CTCX0201"],[0,"CTCX0202"],[0,"CTCX0203"],[0,"CTCX0204"],[0,"CTCX0205"],[0,"CTCX0206"],[0,"CTCX0207"],[0,"CTCX0208"],[0,"CTCX0209"],[0,"CTCX0210"],[0,"CTCX0211"],[0,"CTCX0212"],[0,"CTCX0213"],[0,"CTCX0216"],[0,"CTCX0217"],[0,"CTCX0218"],[0,"CTCX0219"],[0,"CTCX0230"],[0,"CTCX0231"],[0,"CTCX0232"],[0,"CTCX0233"],[0,"CTCX0234"],[0,"CTCX0235"],[0,"CTCX0236"],[0,"CTCX0237"],[0,"CTCX0238"],[0,"CTCX0239"],[0,"CTCX0240"],[0,"CTCX0241"],[0,"CTCX0242"],[0,"CTCX0243"],[0,"CTCX0244"],[0,"CTCX0245"],[0,"CTCX0246"],[0,"CTCX0247"],[0,"CTCX0248"],[0,"CTCX0249"],[0,"CTCX0250"],[0,"CTCX0251"],[0,"CTCX0252"],[0,"CTCX0253"],[0,"CTCX0254"],[0,"CTCX0258"],[0,"CTCX0259"],[0,"CTCX0260"],[0,"CTCX0261"],[0,"CTCX0262"],[0,"CTCX0263"],[0,"CTCX0264"],[0,"CTCX0265"],[0,"CTCX0268"],[0,"CTCX0269"],[0,"CTCX0270"],[0,"CTCX0271"],[0,"CTCX0272"],[0,"CTCX0273"],[0,"CTCX0274"],[0,"CTCX0275"],[0,"CTCX0276"],[0,"CTCX0277"],[0,"CTCX0278"],[0,"CTCX0279"],[0,"CTCX0280"],[0,"CTCX0281"],[0,"CTCX0282"],[0,"CTCX0283"],[0,"CTCX0285"],[0,"CTCX0286"],[0,"CTCX0297"],[0,"CTCJ0298"],[0,"CTCX0299"],[0,"CTCX0300"],[1,"DITX0002"],[1,"DITX0008"],[1,"DITX0023"],[1,"DITX0024"],[1,"DITX0025"],[1,"DITX0026"],[1,"DITX0033"],[1,"DITX0039"],[1,"DITX0041"],[1,"DITX0042"],[1,"DITX0043"],[1,"DITX0044"],[1,"DITX0045"],[1,"DITX0046"],[1,"DITX0047"],[1,"DITX0051"],[1,"DITX0052"],[1,"DITX0055"],[1,"DITX0058"],[1,"DITX0059"],[1,"DITX0060"],[1,"DITX0063"],[1,"DITX0072"],[1,"DITX0073"],[1,"DITX0074"],[1,"DITX0075"],[1,"DITX0076"],[1,"DITX0077"],[1,"DITX0078"],[1,"DITX0079"],[1,"DITX0080"],[1,"DITX0082"],[1,"DITX0083"],[1,"DITX0084"],[1,"DITX0085"],[1,"DITX0086"],[1,"DITX0087"],[1,"DITX0088"],[1,"DITX0089"],[1,"DITX0090"],[1,"DITX0092"],[1,"DITX0093"],[1,"DITX0094"],[1,"DITX0095"],[1,"DITX0096"],[1,"DITX0097"],[1,"DITX0098"],[1,"DITX0099"],[1,"DITX0100"],[1,"DITX0101"],[1,"DITX0102"],[1,"DITX0103"],[1,"DITX0104"],[1,"DITX0105"],[1,"DITX0106"],[1,"DITX0108"],[1,"DITX0109"],[1,"DITX0110"],[1,"DITX0111"],[1,"DITX0112"],[1,"DITX0113"],[1,"DITX0114"],[1,"DITX0115"],[1,"DITX0116"],[1,"DITX0117"],[1,"DITX0118"],[1,"DITX0119"],[1,"DITX0120"],[1,"DITX0121"],[1,"DITX0122"],[1,"DITX0123"],[1,"DITX0124"],[1,"DITX0125"],[1,"DITX0126"],[1,"DITX0128"],[1,"DITX0130"],[1,"DITX0131"],[1,"DITX0132"],[1,"DITX0133"],[1,"DITX0134"],[1,"DITX0135"],[1,"DITX0136"],[1,"DITX0137"],[1,"DITX0138"],[1,"DITX0139"],[1,"DITX0140"],[1,"DITX0141"],[1,"DITX0142"],[1,"DITX0143"],[1,"DITX0144"],[1,"DITX0145"],[1,"DITX0146"],[1,"DITX0147"],[1,"DITX0148"],[1,"DITX0149"],[1,"DITX0150"],[1,"DITX0151"],[1,"DITX0152"],[1,"DITX0153"],[1,"DITX0154"],[1,"DITX0155"],[1,"DITX0157"],[1,"DITX0158"],[1,"DITX0160"],[1,"DITX0161"],[1,"DITX0162"],[1,"DITX0163"],[1,"DITX0164"],[1,"DITX0165"],[1,"DITX0166"],[1,"DITX0167"],[1,"DITX0168"],[1,"DITX0169"],[1,"DITX0170"],[1,"DITX0171"],[1,"DITX0172"],[1,"DITX0173"],[1,"DITX0174"],[1,"DITX0175"],[1,"DITX0176"],[1,"DITX0177"],[1,"DITX0178"],[1,"DITX0179"],[1,"DITX0180"],[1,"DITX0181"],[1,"DITX0182"],[1,"DITX0183"],[1,"DITX0184"],[1,"DITX0185"],[1,"DITX0186"],[1,"DITX0187"],[1,"DITX0188"],[1,"DITX0189"],[1,"DITX0190"],[1,"DITX0191"],[1,"DITX0192"],[1,"DITX0193"],[1,"DITX0194"],[1,"DITX0195"],[1,"DITX0197"],[1,"DITX0198"],[1,"DITX0199"],[1,"DITX0200"],[1,"DITX0201"],[1,"DITX0202"],[1,"DITX0203"],[1,"DITX0204"],[1,"DITX0205"],[1,"DITX0206"],[1,"DITX0207"],[1,"DITX0208"],[1,"DITX0209"],[1,"DITX0210"],[1,"DITX0211"],[1,"DITX0212"],[1,"DITX0213"],[1,"DITX0214"],[1,"DITX0215"],[1,"DITX0216"],[1,"DITX0217"],[1,"DITX0218"],[1,"DITX0219"],[1,"DITX0221"],[1,"DITX0222"],[1,"DITX0223"],[1,"DITX0224"],[1,"DITX0225"],[1,"DITX0226"],[1,"DITX0227"],[1,"DITX0228"],[1,"DITX0229"],[1,"DITX0230"],[1,"DITX0231"],[1,"DITX0232"],[1,"DITX0233"],[1,"DITX0235"],[1,"DITX0236"],[1,"DITX0237"],[1,"DITX0238"],[1,"DITX0239"],[1,"DITX0241"],[1,"DITX0242"],[1,"DITX0243"],[1,"DITX0244"],[1,"DITX0245"],[1,"DITX0246"],[1,"DITX0247"],[1,"DITX0248"],[1,"DITX0250"],[1,"DITX0251"],[1,"NIST0113"],[1,"NIST0118"],[1,"NIST0117"],[2,"MACO0050"],[2,"MACO0066"],[2,"MACO0074"],[2,"MACO0075"],[2,"MACO0087"],[2,"MACO0088"],[2,"MACO0090"],[2,"MACO0091"],[2,"MACO0092"],[2,"MACO0093"],[2,"MACO0094"],[2,"MACO0113"],[2,"MACO0114"],[2,"MACO0115"],[2,"MACO0116"],[2,"MACO0117"],[2,"MACO0118"],[2,"MACO0119"],[2,"MACO0120"],[2,"MACO0121"],[2,"MACO0122"],[2,"MACO0123"],[2,"MACO0124"],[2,"MACO0125"],[2,"MACO0127"],[2,"MACO0128"],[2,"MACO0129"],[2,"MACO0130"],[2,"MACO0131"],[2,"MACO0132"],[2,"MACO0133"],[2,"MACO0134"],[2,"MACO0135"],[2,"MACO0136"],[2,"MACO0137"],[2,"MACO0138"],[2,"MACO0139"],[2,"MACO0140"],[2,"MACO0141"],[2,"MACO0142"],[2,"MACO0143"],[2,"MACO0144"],[2,"MACO0145"],[2,"MACO0146"],[2,"MACO0147"],[2,"MACO0148"],[2,"MACO0149"],[2,"MACO0150"],[2,"MACO0151"],[2,"MACO0152"],[2,"MACO0153"],[2,"MACO0154"],[2,"MACO0155"],[2,"MACO0158"],[2,"MACO0160"],[2,"MACO0161"],[2,"MACO0162"],[2,"MACO0163"],[2,"MACO0164"],[2,"MACO0165"],[2,"MACO0166"],[2,"MACO0167"],[2,"MACO0168"],[2,"MACO0169"],[2,"MACO0170"],[2,"MACO0171"],[2,"MACO0173"],[2,"MACO0174"],[2,"MACO0175"],[2,"MACO0176"],[2,"MACO0177"],[2,"MACO0178"],[2,"MACO0179"],[2,"MACO0180"],[2,"MACO0181"],[2,"MACO0182"],[2,"MACO0183"],[2,"MACO0184"],[2,"MACO0185"],[2,"MACO0187"],[2,"MACO0188"],[2,"MACO0189"],[2,"MACO0190"],[2,"MACO0191"],[2,"MACO0192"],[2,"MACO0193"],[2,"MACO0198"],[2,"MACO0199"],[2,"MACO0200"],[2,"MACO0201"],[2,"MACO0202"],[2,"MACO0203"],[2,"MACO0204"],[2,"MACO0205"],[2,"MACO0206"],[2,"MACO0207"],[2,"MACO0208"],[2,"MACO0209"],[2,"MACO0210"],[2,"MACO0211"],[2,"MACO0212"],[2,"MACO0213"],[2,"MACO0214"],[2,"MACO0215"],[2,"MACO0216"],[2,"MACO0217"],[2,"MACO0218"],[2,"MACO0219"],[2,"MACO0220"],[2,"MACO0221"],[2,"MACO0222"],[2,"MACO0223"],[2,"MACO0224"],[2,"MACO0225"],[2,"MACO0226"],[2,"MACO0227"],[2,"MACO0232"],[2,"MACO0237"],[2,"MACO0238"],[2,"MACO0239"],[2,"MACO0245"],[2,"MACO0246"],[2,"MACO0249"],[2,"MACO0250"],[2,"MACO0251"],[2,"MACO0252"],[2,"MACO0253"],[2,"MACO0257"],[2,"MACO0258"],[2,"MACO0259"],[2,"MACO0260"],[2,"MACO0261"],[2,"MACO0262"],[2,"MACO0263"],[2,"MACO0264"],[2,"MACO0265"],[2,"MACO0266"],[2,"MACO0267"],[2,"MACO0268"],[2,"MACO0269"],[2,"MACO0270"],[2,"MACO0271"],[2,"MACO0272"],[2,"MACO0273"],[2,"MACO0274"],[2,"MACO0275"],[2,"MACO0276"],[2,"MACO0277"],[2,"MACO0278"],[2,"MACO0279"],[2,"MACO0280"],[2,"MACO0281"],[2,"MACO0282"],[2,"MACO0283"],[2,"MACO0284"],[2,"MACO0285"],[2,"MACO0286"],[2,"MACO0287"],[2,"MACO0288"],[2,"MACO0289"],[2,"MACO0290"],[2,"MACO0291"],[2,"MACO0292"],[2,"MACO0293"],[2,"MACO0294"],[2,"MACO0295"],[2,"MACO0302"],[2,"MACO0305"],[2,"MACO0307"],[2,"MACO0308"],[2,"MACO0309"],[2,"MACO0310"],[2,"MACO0311"],[2,"MACO0312"],[2,"MACO0313"],[2,"MACO0314"],[2,"MACO0316"],[2,"MACO0318"],[2,"MACO0319"],[2,"MACO0320"],[2,"MACO0321"],[2,"MACO0322"],[2,"MACO0323"],[2,"MACO0324"],[2,"MACO0325"],[2,"MACO0326"],[2,"MACO0327"],[2,"MACO0328"],[2,"MACO0329"],[2,"MACO0330"],[2,"MACO0331"],[2,"MACO0333"],[2,"MACO0334"],[2,"MACO0335"],[2,"MACO0336"],[2,"MACO0337"],[2,"MACO0338"],[2,"MACO0342"],[2,"MACO0344"],[2,"MACO0345"],[2,"MACO0346"],[2,"MACO0347"],[2,"MACO0348"],[2,"MACO0349"],[2,"MACO0350"],[2,"MACO0351"],[2,"MACO0352"],[2,"MACO0353"],[2,"MACO0354"],[2,"MACO0355"],[2,"MACO0356"],[2,"MACO0357"],[2,"MACO0358"],[2,"MACO0359"],[2,"MACO0360"],[2,"MACO0361"],[2,"MACO0362"],[2,"MACO0363"],[2,"MACO0364"],[2,"MACO0365"],[2,"MACO0366"],[2,"MACO0367"],[2,"MACO0368"],[2,"MACO0369"],[2,"MACO0370"],[2,"MACO0371"],[2,"MACO0372"],[2,"MACO0373"],[2,"MACO0374"],[2,"MACO0375"],[2,"MACO0376"],[2,"MACO0377"],[2,"MACO0379"],[2,"MACO0380"],[2,"MACO0381"],[2,"MACO0382"],[2,"MACO0385"],[2,"MACO0386"],[2,"MACO0387"],[2,"MACO0388"],[2,"MACO0389"],[2,"MACO0390"],[2,"MACO0391"],[2,"MACO0392"],[2,"MACO0393"],[2,"MACO0394"],[2,"MACO0395"],[2,"MACO0396"],[2,"MACO0397"],[2,"MACO0398"],[2,"MACO0399"],[2,"MACO0400"],[2,"MACO0401"],[2,"MACO0402"],[2,"MACO0403"],[2,"MACO0404"],[2,"MACO0405"],[2,"MACO0406"],[2,"MACO0407"],[2,"MACO0412"],[2,"MACO0413"],[2,"MACO0414"],[2,"MACO0416"],[2,"MACO0417"],[2,"MACO0418"],[2,"MACO0419"],[2,"MACO0420"],[2,"MACO0422"],[2,"MACO0423"],[2,"MACO0424"],[2,"MACO0425"],[2,"MACO0426"],[2,"MACO0427"],[2,"MACO0428"],[2,"MACO0431"],[2,"MACO0432"],[2,"MACO0433"],[2,"MACO0434"],[2,"MACO0435"],[2,"MACO0436"],[2,"MACO0437"],[2,"MACO0438"],[2,"MACO0439"],[2,"MACO0440"],[2,"MACO0441"],[2,"MACO0442"],[2,"MACO0443"],[2,"MACO0445"],[2,"MACO0446"],[2,"MACO0447"],[2,"MACO0448"],[2,"MACO0449"],[2,"MACO0450"],[2,"MACO0451"],[2,"MACO0452"],[2,"MACO0453"],[2,"MACO0454"],[2,"MACO0455"],[2,"MACO0456"],[2,"MACO0459"],[2,"MACO0460"],[3,"MCPX0005"],[3,"MCPX0006"],[3,"MCPX0007"],[3,"MCPX0008"],[3,"MCPX0009"],[3,"MCPX0010"],[3,"MCPX0011"],[3,"MCPX0012"],[3,"MCPX0034"],[3,"MCPX0052"],[3,"MCPX0053"],[3,"MCPX0054"],[3,"MCPX0059"],[3,"MCPX0060"],[3,"MCPX0063"],[3,"MCPX0075"],[3,"MCPX0083"],[3,"MCPX0085"],[3,"MCPX0090"],[3,"MCPX0091"],[3,"MCPX0095"],[3,"MCPX0096"],[3,"MCPX0097"],[3,"MCPX0098"],[3,"MCPX0100"],[3,"MCPX0101"],[3,"MCPX0106"],[3,"MCPX0107"],[3,"MCPX0110"],[3,"MCPX0117"],[3,"MCPX0118"],[3,"MCPX0119"],[3,"MCPX0124"],[3,"MCPX0126"],[3,"MCPX0142"],[3,"MCPX0143"],[3,"MCPX0144"],[3,"MCPX0145"],[3,"MCPX0146"],[3,"MCPX0151"],[3,"MCPX0152"],[3,"MCPX0153"],[3,"MCPX0154"],[3,"MCPX0156"],[3,"MCPX0157"],[3,"MCPX0158"],[3,"MCPX0159"],[3,"MCPX0160"],[3,"MCPX0161"],[3,"MCPX0162"],[3,"MCPX0163"],[3,"MCPX0164"],[3,"MCPX0165"],[3,"MCPX0166"],[3,"MCPX0167"],[3,"MCPX0168"],[3,"MCPX0169"],[3,"MCPX0170"],[3,"MCPX0171"],[3,"MCPX0172"],[3,"MCPX0173"],[3,"MCPX0174"],[3,"MCPX0175"],[3,"MCPX0176"],[3,"MCPX0177"],[3,"MCPX0178"],[3,"MCPX0179"],[3,"MCPX0180"],[3,"MCPX0182"],[3,"MCPX0183"],[3,"MCPX0184"],[3,"MCPX0187"],[3,"MCPX0188"],[3,"MCPX0189"],[3,"MCPX0190"],[3,"MCPX0191"],[3,"MCPX0192"],[3,"MCPX0193"],[3,"MCPX0194"],[3,"MCPX0195"],[3,"MCPX0196"],[3,"MCPX0197"],[3,"MCPX0198"],[3,"MCPX0199"],[3,"MCPX0201"],[3,"MCPX0202"],[3,"MCPX0203"],[3,"MCPX0204"],[3,"MCPX0205"],[3,"MCPX0206"],[3,"MCPX0207"],[3,"MCPX0208"],[3,"MCPX0209"],[3,"MCPX0210"],[3,"MCPX0211"],[3,"MCPX0212"],[3,"MCPX0213"],[3,"MCPX0214"],[3,"MCPX0215"],[3,"MCPX0216"],[3,"MCPX0217"],[3,"MCPX0218"],[3,"MCPX0219"],[3,"MCPX0220"],[3,"MCPX0221"],[3,"MCPX0222"],[3,"MCPX0223"],[3,"MCPX0224"],[3,"MCPX0225"],[3,"MCPX0226"],[3,"MCPX0227"],[3,"MCPX0228"],[3,"MCPX0229"],[3,"MCPX0230"],[3,"MCPX0234"],[3,"MCPX0238"],[3,"MCPX0240"],[3,"MCPX0242"],[3,"MCPX0243"],[3,"MCPX0244"],[3,"MCPX0245"],[4,"GMTX0001"],[4,"GMTX0002"],[4,"GMTX0003"],[4,"GMTX0005"],[4,"GMTX0006"],[4,"GMTX0008"],[4,"GMTX0012"],[4,"GMTX0014"],[4,"GMTX0015"],[4,"GMTX0019"],[4,"GMTX0020"],[4,"GMTX0021"],[4,"GMTX0022"],[4,"GMTX0023"],[4,"GMTX0024"],[4,"GMTX0025"],[4,"GMTX0026"],[4,"GMTX0027"],[4,"GMTX0028"],[4,"GMTX0029"],[4,"GMTX0031"],[4,"GMTX0032"],[4,"GMTX0033"],[4,"GMTX0034"],[4,"GMTX0035"],[4,"GMTX0036"],[4,"GMTX0037"],[4,"GMTX0038"],[4,"GMTX0039"],[4,"GMTX0040"],[4,"GMTX0041"],[4,"GMTX0042"],[4,"GMTX0043"],[4,"GMTX0046"],[4,"GMTX0049"],[4,"GMTX0052"],[4,"GMTX0071"],[4,"GMTX0072"],[4,"GMTX0073"],[4,"GMTX0076"],[4,"GMTX0083"],[4,"GMTX0089"],[4,"GMTX0091"],[4,"GMTX0092"],[4,"GMTX0093"],[4,"GMTX0094"],[4,"GMTX0095"],[4,"GMTX0096"],[4,"GMTX0097"],[4,"GMTX0098"],[4,"GMTX0100"],[4,"GMTX0101"],[4,"GMTX0102"],[4,"GMTX0104"],[4,"GMTX0105"],[4,"GMTX0106"],[4,"GMTX0107"],[4,"GMTX0108"],[4,"GMTX0109"],[4,"GMTX0110"],[4,"GMTX0111"],[4,"GMTX0112"],[4,"GMTX0115"],[4,"GMTX0116"],[4,"GMTX0117"],[4,"GMTX0118"],[4,"GMTX0119"],[4,"GMTX0120"],[4,"GMTX0121"],[4,"GMTX0122"],[4,"GMTX0123"],[4,"GMTX0124"],[4,"GMTX0125"],[4,"GMTX0128"],[4,"GMTX0129"],[4,"GMTX0131"],[4,"GMTX0132"],[4,"GMTX0134"],[4,"GMTX0135"],[4,"GMTX0139"],[4,"GMTX0140"],[4,"GMTX0141"],[4,"GMTX0143"],[4,"GMTX0146"],[4,"GMTX0162"],[4,"GMTX0167"],[4,"GMTX0169"],[4,"GMTX0170"],[4,"GMTX0171"],[4,"GMTX0172"],[4,"GMTX0173"],[4,"GMTX0175"],[4,"GMTX0177"],[4,"GMTX0180"],[4,"GMTX0181"],[4,"GMTX0182"],[4,"GMTX0183"],[4,"GMTX0187"],[4,"GMTX0189"],[4,"GMTX0190"],[4,"GMTX0191"],[4,"GMTX0192"],[4,"GMTX0193"],[4,"GMTX0194"],[4,"GMTX0195"],[4,"GMTX0196"],[4,"GMTX0197"],[4,"GMTX0198"],[4,"GMTX0199"],[4,"GMTX0200"],[4,"GMTX0201"],[4,"GMTX0202"],[4,"GMTX0203"],[4,"GMTX0204"],[4,"GMTX0205"],[4,"GMTX0206"],[4,"GMTX0207"],[4,"GMTX0208"],[4,"GMTX0209"],[4,"GMTX0210"],[4,"GMTX0211"],[4,"GMTX0212"],[4,"GMTX0213"],[4,"GMTX0214"],[4,"GMTX0215"],[4,"GMTX0216"],[4,"GMTX0217"],[4,"GMTX0218"],[4,"GMTX0219"],[5,"DENS0004"],[5,"DENS0008"],[5,"DENS0009"],[5,"DENS0012"],[5,"DENS0014"],[5,"DENS0015"],[5,"DENS0018"],[5,"DENS0020"],[5,"DENS0024"],[5,"DENS0025"],[5,"DENS0026"],[5,"DENS0027"],[5,"DENS0028"],[5,"DENS0029"],[5,"DENS0030"],[5,"DENS0031"],[5,"DENS0032"],[5,"DENS0033"],[5,"DENS0034"],[5,"DENS0035"],[5,"DENS0036"],[5,"DENS0037"],[5,"DENS0038"],[5,"DENS0039"],[5,"DENS0040"],[5,"DENS0041"],[5,"DENS0042"],[5,"DENS0043"],[5,"DENS0044"],[5,"DENS0045"],[5,"DENS0046"],[5,"DENS0047"],[5,"DENS0048"],[5,"DENS0049"],[5,"DENS0050"],[5,"DENS0051"],[5,"DENS0052"],[5,"DENS0054"],[5,"DENS0055"],[5,"DENS0058"],[5,"DENS0059"],[5,"DENS0060"],[5,"DENS0061"],[5,"DENS0062"],[5,"DENS0063"],[5,"DENS0064"],[5,"DENS0065"],[5,"DENS0066"],[5,"DENS0067"],[5,"DENS0068"],[5,"DENS0070"],[5,"DENS0071"],[5,"DENS0072"],[5,"DENS0073"],[5,"DENS0074"],[5,"DENS0075"],[5,"DENS0076"],[6,"HMTH0002"],[6,"HMTH0003"],[6,"HMTH0010"],[6,"HMTH0011"],[6,"HMTH0012"],[6,"HMTH0013"],[6,"HMTH0017"],[6,"HMTH0018"],[6,"HMTH0019"],[6,"HMTH0020"],[6,"HMTH0021"],[6,"HMTH0022"],[6,"HMTH0023"],[6,"HMTH0024"],[6,"HMTH0025"],[6,"HMTH0026"],[6,"HMTH0027"],[7,"MCCT0001"],[7,"MCCT0002"],[7,"MCCT0004"],[7,"MCCT0005"],[7,"MCCT0006"],[7,"MCCT0007"],[7,"MCCT0015"],[7,"MCCT0016"],[7,"MCCT0017"],[7,"MCCT0019"],[7,"MCCT0020"],[7,"MCCT0021"],[7,"MCCT0023"],[7,"MCCT0027"],[7,"MCCT0028"],[7,"MCCT0032"],[7,"MCCT0035"],[7,"MCCT0036"],[7,"MCCT0037"],[7,"MCCT0038"],[7,"MCCT0039"],[7,"MCCT0040"],[7,"MCCT0041"],[7,"MCCT0042"],[7,"MCCT0043"],[7,"MCCT0044"],[7,"MCCT0045"],[7,"MCCT0046"],[7,"MCCT0047"],[7,"MCCT0048"],[7,"MCCT0049"],[7,"MCCT0050"],[7,"MCCT0051"],[7,"MCCT0052"],[7,"MCCT0053"],[7,"MCCT0054"],[7,"MCCT0055"],[7,"MCCT0056"],[7,"MCCT0057"],[7,"MCCT0058"],[7,"MCCT0059"],[7,"MCCT0060"],[7,"MCCT0061"],[7,"MCCT0062"],[7,"MCCT0063"],[7,"MCCT0064"],[7,"MCCT0065"],[7,"MCCT0066"],[7,"MCCT0067"],[7,"MCCT0068"],[7,"MCCT0069"],[7,"MCCT0070"],[7,"MCCT0071"],[7,"MCCT0072"],[7,"MCCT0073"],[7,"MCCT0074"],[7,"MCCT0075"],[7,"MCCT0076"],[7,"MCCT0077"],[7,"MCCT0078"],[7,"MCCT0079"],[7,"MCCT0080"],[7,"MCCT0081"],[7,"MCCT0082"],[7,"MCCT0083"],[7,"MCCT0084"],[7,"MCCT0085"],[7,"MCCT0086"],[7,"MCCT0087"],[7,"MCCT0088"],[7,"MCCT0089"],[7,"MCCT0090"],[7,"MCCT0091"],[7,"MCCT0092"],[7,"MCCT0093"],[7,"MCCT0094"],[7,"MCCT0095"],[7,"MCCT0096"],[7,"MCCT0097"],[7,"MCCT0098"],[7,"MCCT0099"],[7,"MCCT0100"],[7,"MCCT0101"],[7,"MCCT0102"],[7,"MCCT0103"],[7,"MCCT0104"],[7,"MCCT0105"],[7,"MCCT0106"],[7,"MCCT0107"],[8,"SATA0026"],[8,"SATA0027"],[8,"SATA0031"],[8,"SATA0036"],[8,"SATA0077"],[8,"SATA0078"],[8,"SATA0079"],[8,"SATA0080"],[8,"SATA0081"],[8,"SATA0082"],[8,"SATA0092"],[8,"SATA0114"],[8,"SATA0119"],[8,"SATA0127"],[8,"SATA0137"],[8,"SATA0140"],[8,"SATA0144"],[8,"SATA0145"],[8,"SATA0151"],[8,"SATA0153"],[8,"SATA0154"],[8,"SATA0155"],[8,"SATA0156"],[8,"SATA0157"],[8,"SATA0158"],[8,"SATA0159"],[8,"SATA0164"],[8,"SATA0173"],[8,"SATA0175"],[8,"SATA0176"],[8,"SATA0177"],[8,"SATA0194"],[8,"SATA0195"],[9,"SATM0036"],[9,"SATM0037"],[9,"SATM0038"],[9,"SATM0044"],[9,"SATM0059"],[9,"SATM0065"],[9,"SATM0066"],[9,"SATM0071"],[9,"SATM0076"],[9,"SATM0077"],[9,"SATM0078"],[9,"SATM0079"],[9,"SATM0080"],[9,"SATM0081"],[9,"SATM0082"],[9,"SATM0084"],[9,"SATM0085"],[9,"SATM0086"],[9,"SATM0087"],[9,"SATM0088"],[9,"SATM0089"],[9,"SATM0090"],[9,"SATM0094"],[9,"SATM0096"],[9,"SATM0097"],[9,"SATM0098"],[9,"SATM0099"],[9,"SATM0102"],[9,"SATM0103"],[9,"SATM0104"],[9,"SATM0105"],[9,"SATM0108"],[9,"SATM0109"],[9,"SATM0110"],[9,"SATM0111"],[9,"SATM0112"],[9,"SATM0113"],[9,"SATM0114"],[9,"SATM0115"],[9,"SATM0116"],[9,"SATM0117"],[9,"SATM0118"],[9,"SATM0119"],[10,"SATR0006"],[10,"SATR0010"],[10,"SATR0011"],[10,"SATR0013"],[10,"SATR0014"],[10,"SATR0015"],[10,"SATR0017"],[10,"SATR0019"],[10,"SATR0020"],[11,"TKCX0001"],[11,"TKCX0004"],[11,"TKCX0006"],[11,"TKCX0007"],[11,"TKCX0008"],[11,"TKCX0009"],[11,"TKCX0010"],[11,"TKCX0011"],[11,"TKCX0012"],[11,"TKCX0019"],[11,"TKCX0020"],[11,"TKCX0022"],[11,"TKCX0023"],[11,"TKCX0025"],[11,"TKCX0026"],[11,"TKCX0029"],[11,"TKCX0031"],[11,"TKCX0032"],[11,"TKCX0035"],[11,"TKCX0036"],[11,"TKCX0038"],[11,"TKCX0039"],[11,"TKCX0044"],[11,"TKCX0046"],[11,"TKCX0048"],[11,"TKCX0052"],[11,"TKCX0054"],[11,"TKCX0056"],[11,"TKCX0057"],[11,"TKCX0058"],[11,"TKCX0059"],[11,"TKCX0060"],[11,"TKCX0061"],[11,"TKCX0063"],[11,"TKCX0064"],[11,"TKCX0065"],[11,"TKCX0066"],[11,"TKCX0068"],[11,"TKCX0069"],[11,"TKCX0070"],[11,"TKCX0071"],[11,"TKCX0072"],[11,"TKCX0073"],[11,"TKCX0074"],[11,"TKCX0075"],[11,"TKCX0077"],[11,"TKCX0078"],[12,"MTFSTH0002"],[12,"MTFSTH0003"],[12,"MTFSTH0004"],[12,"MTFSTH0005"],[12,"MTFSTH0006"],[12,"MTFSTH0007"],[12,"MTFSTH0008"],[12,"MTFSTH0009"],[12,"MTFSTH0010"],[12,"MTFSTH0011"],[12,"MTFSTH0012"],[12,"MTFSTH0013"],[12,"MTFSTH0014"],[12,"MTFSTH0015"],[12,"MTFSTH0016"],[12,"MTFSTH0017"],[13,"MTAT0001"],[13,"MTAT0002"],[13,"MTAT0003"],[13,"MTAT0004"],[13,"MTAT0005"],[13,"MTAT0006"],[13,"MTAT0007"],[13,"MTAT0008"],[13,"MTAT0009"],[13,"MTAT0010"],[13,"MTAT0011"],[13,"MTAT0012"],[13,"MTAT0013"],[13,"MTAT0014"],[13,"MTAT0015"],[13,"MTAT0016"],[13,"MTAT0017"],[13,"MTAT0018"],[13,"MTAT0019"],[13,"MTAT0020"],[13,"MTAT0022"],[13,"MTAT0024"],[13,"MTAT0025"],[13,"MTAT0026"],[13,"MTAT0028"],[13,"MTAT0029"],[13,"MTAT0030"],[13,"MTAT0031"],[13,"MTAT0032"],[13,"MTAT0033"],[13,"MTAT0034"],[14,"SZCX0002"],[14,"SZCX0005"],[14,"SZCX0006"],[14,"SZCX0007"],[14,"SZCX0008"],[14,"SZCX0009"],[14,"SZCX0010"],[14,"SZCX0011"],[14,"SZCX0012"],[15,"TRTX0006"],[15,"TRTX0007"],[15,"TRTX0008"],[15,"TRTX0009"],[15,"TRTX0010"],[15,"TRTX0011"],[15,"TRTX0012"],[16,"TSMX0001"],[16,"TSMX0002"],[16,"TSMX0003"],[16,"TSMX0008"],[16,"TSMX0009"],[17,"JTOA0001"],[17,"JTOA0002"],[17,"JTOA0003"],[17,"JTOA0004"],[18,"ABLX0001"],[18,"ABLX0003"],[18,"ABLX0004"],[18,"ABLX0005"],[19,"SANX0001"],[19,"SANX0003"],[19,"SANX0004"],[19,"SANX0005"],[19,"SANX0006"],[19,"SANX0007"],[20,"SDSX0014"],[20,"SDSX0015"],[20,"SDSX0016"],[20,"SDSX0024"],[20,"SDSX0025"],[20,"SDSX0026"],[21,"PAPM0004"],[22,"MNBX0001"],[22,"MNBX0002"],[22,"MNBX0003"],[22,"MNBX0004"],[22,"MNBX0005"],[22,"MNBX0006"],[22,"MNBX0007"],[22,"MNBX0009"],[22,"MNBX0010"],[22,"MNBX0011"],[23,"USUI0001"],[23,"USUI0002"],[24,"MTSX0001"],[24,"MTSX0003"],[24,"MTSX0004"],[25,"HCPT0007"],[26,"SANE0001"],[27,"IHAX0001"],[28,"OYLX0001"],[28,"OYLX0002"],[29,"YORK0008"],[30,"SCAL0001"],[30,"SCAL0002"],[30,"SCAL0003"],[30,"SCAL0004"],[30,"SCAL0005"],[30,"SCAL0006"],[30,"SCAL0007"],[30,"SCAL0008"],[30,"SCAL0009"],[30,"SCAL0010"],[30,"SCAL0011"],[30,"SCAL0012"],[30,"SCAL0013"],[30,"SCAL0014"],[30,"SCAL0015"],[30,"SCAL0016"],[30,"SCAL0017"],[30,"SCAL0018"],[30,"SCAL0019"],[30,"SCAL0020"],[30,"SCAL0021"],[30,"SCAL0022"],[30,"SCAL0023"],[30,"SCAL0024"],[30,"SCAL0025"],[30,"SCAL0026"],[30,"SCAL0027"],[30,"SCAL0028"],[30,"SCAL0029"],[30,"SCAL0030"],[30,"SCAL0031"],[30,"SCAL0032"],[30,"SCAL0033"],[30,"SCAL0034"],[31,"KTLX0001"],[31,"KTLX0002"],[32,"ZATH0004"],[33,"SNCX0001"],[34,"KKTX0001"],[34,"KKTX0002"],[34,"KKTX0003"],[34,"KKTX0004"],[34,"KKTX0005"],[35,"MZDX0001"],[35,"MZDX0002"],[35,"MZDX0003"],[36,"ALTX0001"],[36,"ALTX0002"],[36,"ALTX0003"],[36,"ALTX0004"],[37,"MTHC0001"],[38,"3ACX0001"],[39,"OGAWA0001"],[39,"OGAWA0002"],[39,"OGAWA0003"],[39,"OGAWA0004"],[40,"NIST0001,0012"],[40,"NIST0009 / DITX0196"],[40,"NIST0044"],[40,"NIST0030 / MCPX0200"],[40,"NIST0105"],[40,"NIST0106"],[40,"NIST0089"],[40,"NIST0193"],[40,"NISTTEST-3"],[40,"NIST0329"],[40,"NIST04XX"],[40,"NISTTEST-4"],[40,"NIST04XXX"],[40,"NISTTEST-5"],[40,"NISTTEST-6"],[40,"NISTTEST-7"]], FB_CODE = [{"c":"FSG01","d":"Okamoto ACC106CA（平面研削盤）","s":0,"cats":"N,R,M,O","g":"MCB"},{"c":"LNC01","d":"Takizawa TCN-2500CM T12L3（NC旋盤）","s":0,"cats":"N,R,M,O","g":"MCA"},{"c":"MCH01","d":"Makino GF8(マシニングセンター）","s":0,"cats":"N,R,M,O","g":""},{"c":"MCH02","d":"Makino V56i（マシニングセンター）","s":0,"cats":"N,R,M,O","g":"MCA"},{"c":"MCH03","d":"OKK PCV55（マシニングセンター）","s":0,"cats":"N,R,M,O","g":""},{"c":"MCH04","d":"Other machin (General,Drill press,ETC….)","s":0,"cats":"N,R,M,O","g":"ETC"},{"c":"MCH05","d":"Okuma MB-80V","s":0,"cats":"N,R,M,O","g":"MCA"},{"c":"MCH99","d":"Other works about Machine","s":0,"cats":"N,R,M,O","g":"MCB"},{"c":"MLA01","d":"Takizawa TAL-460","s":0,"cats":"N,R,M,O","g":""},{"c":"MLA02","d":"Lathe Manual ECOCA SJ460X1000G","s":0,"cats":"N,R,M,O","g":"MCB"},{"c":"MMI02","d":"Milling TGJP-55","s":0,"cats":"N,R,M,O","g":"MCB"},{"c":"RDM01","d":"Radial Drilling OKADA RH1300","s":0,"cats":"N,R,M,O","g":"MCB"},{"c":"UNT01","d":"Ultrasonic TAE-8724X","s":0,"cats":"N,R,M,O","g":""},{"c":"EDM01","d":"Sodick AG60L（型彫り放電加工機）","s":1,"cats":"N,R,M,O","g":"EDM"},{"c":"EDM02","d":"Sodick AQ35L（型彫り放電加工機）","s":1,"cats":"N,R,M,O","g":""},{"c":"EDM99","d":"Other works about EDM","s":1,"cats":"N,R,M,O","g":"ETC"},{"c":"SDE01","d":"Sodick K3BL（細穴放電加工機）","s":1,"cats":"N,R,M,O","g":"EDM"},{"c":"WED01","d":"Sodick AG400LP（ワイヤーカット放電加工機）","s":1,"cats":"N,R,M,O","g":"EDM"},{"c":"WED02","d":"Fanuc FRC a-1/B （ワイヤーカット放電加工機）","s":1,"cats":"N,R,M,O","g":""},{"c":"WED03","d":"Wire Cut EDM AL400G","s":1,"cats":"N,R,M,O","g":"MCB"},{"c":"CAD01","d":"Mold drawing（金型設計）","s":2,"cats":"N,R,M,O","g":"CADCAM"},{"c":"CAD99","d":"Other works about CAD","s":2,"cats":"N,R,M,O","g":"CADCAM"},{"c":"CAM01","d":"NC data making(NCデータ作成）","s":2,"cats":"N,R,M,O","g":"CADCAM"},{"c":"CAM02","d":"NC data suportting for Machine","s":2,"cats":"N,R,M,O","g":"CADCAM"},{"c":"CAM99","d":"Other works about CAM","s":2,"cats":"N,R,M,O","g":"CADCAM"},{"c":"AGW01","d":"Welding Argon Pana-Tig wp300","s":3,"cats":"N,R,M,O","g":"MCB"},{"c":"DSP01","d":"Fitting of Dies potting（TMC HCD-200 T Clapper )","s":3,"cats":"N,R,M,O","g":"DSP"},{"c":"LBW01","d":"DSI HighSpeed 200W","s":3,"cats":"N,R,M,O","g":""},{"c":"LBW02","d":"Marking Fiber Laser","s":3,"cats":"N,R,M,O","g":"SAG"},{"c":"LBW03","d":"Laser Welding ALM200","s":3,"cats":"N,R,M,O","g":"SAG"},{"c":"SAG01","d":"Polishing(磨き）","s":3,"cats":"N,R,M,O","g":"SAG"},{"c":"SAG02","d":"Assembly(組立調整）","s":3,"cats":"N,R,M,O","g":"SAG"},{"c":"SAG03","d":"Mold PM(金型Cleaning)","s":3,"cats":"N,R,M,O","g":"PM"},{"c":"ADM01","d":"Out sorce control","s":4,"cats":"O","g":"ADM"},{"c":"ADM02","d":"Schedule control","s":4,"cats":"O","g":"ETC"},{"c":"ADM03","d":"Purchasing practice and personnel practice","s":4,"cats":"O","g":"ETC"},{"c":"ADM04","d":"Mold sending and reciving document work","s":4,"cats":"O","g":"ETC"},{"c":"ADM05","d":"Stock control and document work","s":4,"cats":"O","g":"ETC"},{"c":"ADM06","d":"Record for mold repair","s":4,"cats":"O","g":"ETC"},{"c":"ADM07","d":"Daily report recording work","s":4,"cats":"O","g":"MCB"},{"c":"ADM99","d":"Other works about Management","s":4,"cats":"O","g":"ETC"},{"c":"ETC99","d":"Other work(Meeting,5S,ETC….)","s":4,"cats":"O","g":"MCB"},{"c":"TRY01","d":"Injection \"Repair\"（金型成形立ち合い）","s":4,"cats":"O","g":"SAG"},{"c":"TRY02","d":"Injection \"New Mold\"（金型成形立ち合い）","s":4,"cats":"O","g":"ADM"}];
+function fallbackMaster() { return { emp: FB_EMP.map(e => ({ c: e.c, n: e.n })), mold: FB_MOLD.map(m => [FB_CUST[m[0]] || '', m[1]]), code: FB_CODE.map(k => ({ c: k.c, d: k.d, cats: k.cats })), perm: false, ver: 'offline' }; }
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2 = x => Math.round(x * 100) / 100;
+const pin = () => $('#pin').value.trim();
+let M = { emp: [], mold: [], code: [], perm: false }, lines = [], status = 'open', busy = false, loadedKey = '';
+function curEmp() { const v = $('#emp').value.replace(/\D/g, ''); if (!v) return null; const p = ('00000' + v).slice(-5); return M.emp.filter(e => e.c.replace(/^\D+/, '') === p)[0] || null; }
+function showEmp() { const E = curEmp(), n = $('#ename'), raw = $('#emp').value.trim(); n.textContent = E ? E.c + ' · ' + E.n : (raw ? (M.emp.length ? 'ไม่พบรหัสนี้' : 'ยังโหลดรายชื่อไม่ได้ (ดูแถบเหลืองด้านบน)') : '—'); n.style.color = E ? 'var(--g)' : raw ? 'var(--red)' : 'var(--mut)'; return E; }
+
+function toast(msg, err) { const t = $('#toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', err ? 5000 : 2500); }
+function chk(j) { if (j && j.error) { const e = new Error(j.error); e.denied = j.denied; throw e; } return j; }
+const GS = !!(window.google && google.script && google.script.run);   // เปิดจาก URL ของ Apps Script → เรียกผ่าน google.script.run
+const gs = (kind, payload) => new Promise((ok, no) => google.script.run.withSuccessHandler(s => ok(JSON.parse(s))).withFailureHandler(e => no(new Error(e && e.message || e))).api(kind, payload));
+async function get(p) {
+  if (GS) return chk(await gs('get', Object.assign({ key: KEY }, p))); const u = new URL(API_URL); u.searchParams.set('key', KEY); Object.keys(p).forEach(k => u.searchParams.set(k, p[k])); return chk(await (await fetch(u.toString())).json()); }
+async function post(b) {
+  if (GS) return chk(await gs('post', Object.assign({ key: KEY, pin: pin() }, b))); return chk(await (await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ key: KEY, pin: pin() }, b)) })).json()); }
+async function run(fn, btn) { if (busy) return; busy = true; if (btn) btn.disabled = true; try { await fn(); } catch (e) { toast(/fetch/i.test(e.message || '') ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ — บันทึก/โหลดไม่สำเร็จ (เปิดจากลิงก์ GitHub Pages แล้วตรวจว่า Apps Script ตั้งเป็น Anyone)' : (e.message || String(e)), true); if (e.denied) $('#pin').focus(); } finally { busy = false; if (btn) btn.disabled = false; } }
+
+/* ---------- คำนวณเวลา ---------- */
+const mins = t => { const m = /^(\d{1,2}):(\d\d)$/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
+function dur(s, e) { const a = mins(s), b = mins(e); if (a == null || b == null) return 0; let d = b - a; if (d < 0) d += 1440; return d / 60; }
+const lineMan = l => Math.max(0, r2(dur(l.start, l.end) - (parseFloat(l.rest) || 0) / 60));
+const lineOt = l => r2(dur(l.otStart, l.otEnd));
+function totals() { let m = 0, a = 0, o = 0; lines.forEach(l => { m += lineMan(l); a += parseFloat(l.auto) || 0; o += lineOt(l); }); $('#tm').textContent = r2(m); $('#ta').textContent = r2(a); $('#to').textContent = r2(o); }
+
+/* ---------- รูปแบบกรอก: เวลา 24 ชม. / วันที่ ววดดปปปป / Request No. ---------- */
+const TF = ['start', 'end', 'otStart', 'otEnd'];
+function fmtT(v) { const m = /^(\d{1,2}):(\d\d)/.exec(v || ''); return m ? ('0' + m[1]).slice(-2) + ':' + m[2] : (v || ''); }
+function maskTime(v) { const d = String(v).replace(/\D/g, '').slice(0, 4); return d.length > 2 ? d.slice(0, 2) + ':' + d.slice(2) : d; }
+function normTime(v) {
+  const d = String(v).replace(/\D/g, ''); if (!d) return '';
+  let h, m; if (d.length <= 2) { h = +d; m = 0; } else if (d.length === 3) { h = +d[0]; m = +d.slice(1); } else { h = +d.slice(0, 2); m = +d.slice(2, 4); }
+  if (h > 23 || m > 59) return null;
+  return ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2);
+}
+function maskReq(v, del) { const d = String(v).replace(/\D/g, '').slice(0, 8); if (d.length > 6) return d.slice(0, 6) + '/' + d.slice(6); return d.length === 6 && !del ? d + '/' : d; }
+const dmask = (v, n) => String(v).replace(/\D/g, '').slice(0, n);
+function d2iso(v) { const m = /^(\d\d)(\d\d)(\d{4})$/.exec(v); if (!m) return ''; const d = +m[1], mo = +m[2], y = +m[3], t = new Date(Date.UTC(y, mo - 1, d)); return (y >= 2000 && t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d) ? y + '-' + m[2] + '-' + m[1] : ''; }
+const iso2d = s => s ? s.slice(8, 10) + s.slice(5, 7) + s.slice(0, 4) : '';
+const dget = sel => d2iso($(sel).value), dset = (sel, iso) => { $(sel).value = iso2d(iso); };
+
+/* ---------- popup เดา/ค้นหา (Mold No., Work Code, Work detail) ---------- */
+const pop = document.createElement('div'); pop.id = 'pop'; document.body.appendChild(pop);
+let popEl = null, popItems = [], popIdx = -1, popHide = 0;
+const HK = 'dw-detail-hist';
+function hist() { try { return JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) { return []; } }
+function saveHist(arr) { try { const h = hist(); arr.forEach(x => { x = (x || '').trim(); if (x) { const i = h.indexOf(x); if (i >= 0) h.splice(i, 1); h.unshift(x); } }); localStorage.setItem(HK, JSON.stringify(h.slice(0, 150))); } catch (e) {} }
+function candidates(f, l) {
+  if (f === 'mold') return M.mold.map(m => ({ v: String(m[1]), t: String(m[0] == null ? '' : m[0]) }));
+  if (f === 'code') return M.code.map(k => ({ v: k.c, t: k.d }));
+  const out = [], seen = {}, add = (v, t) => { if (v && !seen[v]) { seen[v] = 1; out.push({ v: v, t: t }); } };
+  const k = M.code.filter(x => x.c === l.code)[0]; if (k) add(k.d, 'ตาม Work Code ' + k.c);
+  hist().forEach(h => add(h, 'เคยกรอก')); M.code.forEach(x => add(x.d, x.c));
+  return out;
+}
+function search(list, q) {
+  q = q.trim().toLowerCase(); if (!q) return list.slice(0, 40);
+  const ks = q.split(/\s+/), a = [], b = [];
+  list.forEach(x => { const v = x.v.toLowerCase(), hay = v + ' ' + x.t.toLowerCase(); if (ks.every(k => hay.indexOf(k) >= 0)) (v.indexOf(q) === 0 ? a : b).push(x); });
+  return a.concat(b).slice(0, 40);
+}
+function hl(text, q) { const t = esc(text); const k = q.trim().split(/\s+/).filter(Boolean).sort((x, y) => y.length - x.length)[0]; if (!k) return t; const i = text.toLowerCase().indexOf(k.toLowerCase()); return i < 0 ? t : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + k.length)) + '</mark>' + esc(text.slice(i + k.length)); }
+function placePop() {
+  if (!popEl) return; const r = popEl.getBoundingClientRect(), w = Math.min(Math.max(r.width, 260), innerWidth - 16);
+  pop.style.width = w + 'px'; pop.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+  const below = innerHeight - r.bottom, h = Math.min(240, pop.scrollHeight);
+  if (below < h + 8 && r.top > below) { pop.style.top = Math.max(8, r.top - h - 2) + 'px'; } else pop.style.top = (r.bottom + 2) + 'px';
+}
+function hidePop() { pop.style.display = 'none'; popEl = null; popItems = []; popIdx = -1; }
+function showPop(el) {
+  const tr = el.closest('tr'), f = el.dataset.f, l = lines[+tr.dataset.i], q = el.value;
+  popEl = el; popItems = search(candidates(f, l), q); popIdx = -1;
+  if (!popItems.length) { hidePop(); return; }
+  pop.innerHTML = popItems.map((x, i) => '<div data-k="' + i + '"><b>' + hl(x.v, q) + '</b>' + (x.t ? '<small>' + hl(x.t, q) + '</small>' : '') + '</div>').join('');
+  pop.style.display = 'block'; pop.scrollTop = 0; placePop();
+}
+function moveSel(d) { popIdx = (popIdx + d + popItems.length) % popItems.length; [].forEach.call(pop.children, (c, i) => c.classList.toggle('on', i === popIdx)); const c = pop.children[popIdx]; if (c) c.scrollIntoView({ block: 'nearest' }); }
+function codeSet(tr, l) {
+  const k = M.code.filter(x => x.c === l.code)[0]; if (!k) return;
+  const cs = catsOf(l.code); if (cs.indexOf(l.cat) < 0) l.cat = cs[0];
+  tr.querySelector('[data-f=cat]').innerHTML = cs.map(c => '<option' + (c === l.cat ? ' selected' : '') + '>' + c + '</option>').join('');
+  if (!l.detail) { l.detail = k.d; tr.querySelector('[data-f=detail]').value = k.d; }
+}
+function pick(i) {
+  const el = popEl, x = popItems[i]; if (!el || !x) return;
+  const tr = el.closest('tr'), f = el.dataset.f, l = lines[+tr.dataset.i];
+  el.value = x.v; l[f] = x.v; hidePop();
+  if (f === 'code') { codeSet(tr, l); const d = tr.querySelector('[data-f=detail]'); if (d) d.focus(); }
+  else if (f === 'mold') { const c = tr.querySelector('[data-f=code]'); if (c && !l.code) c.focus(); }
+}
+pop.addEventListener('mousedown', e => e.preventDefault());
+pop.addEventListener('click', e => { const d = e.target.closest('[data-k]'); if (d) pick(+d.dataset.k); });
+addEventListener('resize', placePop); addEventListener('scroll', placePop, true);
+
+/* ---------- ตารางรายการงาน ---------- */
+const blank = () => ({ req: '', mold: '', code: '', detail: '', start: '08:00', end: '', rest: '', auto: '', cat: 'N', otStart: '', otEnd: '' });
+const catsOf = c => { const x = M.code.filter(k => k.c === c)[0]; return (x ? x.cats : 'N,R,M,O').split(',').map(s => s.trim()).filter(Boolean); };
+function renderLines() {
+  const tb = $('#lt tbody');
+  const labs = ['', 'Request No.', 'Mold No.', 'Work Code', 'Work detail', 'START', 'END', 'REST (นาที)', 'Auto run (H)', 'Cat.', 'OT START', 'OT END', 'Man (H)', ''];
+  tb.innerHTML = lines.map((l, i) => '<tr data-i="' + i + '"><td>' + (i + 1) + '</td>' +
+    '<td><input class="w-m" data-f="req" inputmode="numeric" maxlength="9" placeholder="260112/05" autocomplete="off" value="' + esc(l.req) + '"></td>' +
+    '<td><input class="w-m" data-f="mold" autocomplete="off" placeholder="พิมพ์เพื่อค้นหา" value="' + esc(l.mold) + '"></td>' +
+    '<td><input class="w-m" data-f="code" autocomplete="off" placeholder="พิมพ์เพื่อค้นหา" value="' + esc(l.code) + '"></td>' +
+    '<td><input class="w-l" data-f="detail" autocomplete="off" placeholder="พิมพ์เพื่อค้นหา / เลือก" value="' + esc(l.detail) + '"></td>' +
+    '<td><input class="w-t" data-f="start" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" value="' + esc(fmtT(l.start)) + '"></td>' +
+    '<td><input class="w-t" data-f="end" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" value="' + esc(fmtT(l.end)) + '"></td>' +
+    '<td><input class="w-s" type="number" min="0" step="5" data-f="rest" value="' + esc(l.rest) + '"></td>' +
+    '<td><input class="w-s" type="number" min="0" step="0.25" data-f="auto" value="' + esc(l.auto) + '"></td>' +
+    '<td><select data-f="cat">' + catsOf(l.code).map(c => '<option' + (c === l.cat ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></td>' +
+    '<td><input class="w-t" data-f="otStart" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" value="' + esc(fmtT(l.otStart)) + '"></td>' +
+    '<td><input class="w-t" data-f="otEnd" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" value="' + esc(fmtT(l.otEnd)) + '"></td>' +
+    '<td class="num" data-m>' + lineMan(l) + '</td>' +
+    '<td><button class="b d" data-x>✕</button></td></tr>').join('');
+  tb.querySelectorAll('tr').forEach(tr => [].forEach.call(tr.children, (td, i) => td.dataset.label = labs[i]));
+  totals();
+}
+$('#lt').addEventListener('input', e => {
+  const el = e.target, tr = el.closest('tr'), f = el.dataset.f; if (!tr || !f) return;
+  const l = lines[+tr.dataset.i]; let v = el.value;
+  if (f === 'req') { v = maskReq(v, /^delete/.test(e.inputType || '')); el.value = v; }
+  else if (TF.indexOf(f) >= 0) { v = maskTime(v); el.value = v; }
+  l[f] = v;
+  if (f === 'mold' || f === 'code' || f === 'detail') showPop(el);
+  tr.querySelector('[data-m]').textContent = lineMan(l); totals();
+});
+$('#lt').addEventListener('change', e => {
+  const el = e.target, tr = el.closest('tr'), f = el.dataset.f; if (!tr || !f) return; const l = lines[+tr.dataset.i];
+  if (TF.indexOf(f) >= 0) {
+    const n = normTime(el.value);
+    if (n === null) { toast('เวลาไม่ถูกต้อง (ใช้ 24 ชม. เช่น 08:30, 17:45)', true); el.value = ''; l[f] = ''; }
+    else { el.value = n; l[f] = n; }
+    tr.querySelector('[data-m]').textContent = lineMan(l); totals();
+  } else if (f === 'code') {
+    const k = M.code.filter(x => x.c.toLowerCase() === el.value.trim().toLowerCase())[0];
+    if (k) { el.value = k.c; l.code = k.c; codeSet(tr, l); }
+  }
+});
+$('#lt').addEventListener('focusin', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 'mold' || f === 'code' || f === 'detail') { clearTimeout(popHide); showPop(e.target); } });
+$('#lt').addEventListener('focusout', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 'mold' || f === 'code' || f === 'detail') popHide = setTimeout(() => { if (popEl === e.target) hidePop(); }, 220); });
+$('#lt').addEventListener('keydown', e => {
+  if (!popEl || e.target !== popEl || pop.style.display === 'none') return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
+  else if (e.key === 'Enter') { if (popIdx >= 0) { e.preventDefault(); pick(popIdx); } else hidePop(); }
+  else if (e.key === 'Escape') hidePop();
+});
+$('#lt').addEventListener('click', e => { if (!e.target.matches('[data-x]')) return; lines.splice(+e.target.closest('tr').dataset.i, 1); if (!lines.length) lines.push(blank()); renderLines(); });
+$('#add').onclick = () => { const p = lines[lines.length - 1], n = blank(); if (p && p.end) n.start = p.end; lines.push(n); renderLines(); };
+
+/* ---------- โหลด/บันทึกรายงานวัน ---------- */
+function setStatus(s) { status = s || 'open'; const t = { open: 'รอตรวจ', checked: 'ตรวจแล้ว', approved: 'อนุมัติแล้ว', none: 'ใหม่' }; const c = $('#st'); c.textContent = t[s] || 'ใหม่'; c.className = 'chip ' + (s || 'open'); }
+async function loadDay() {
+  const E = curEmp(), emp = E ? E.c : '', date = dget('#date'); if (!emp || !date) return;
+  if (emp + '|' + date === loadedKey) return;
+  const r = await get({ action: 'days', from: date, to: date, emp: emp }), d = r.days[0]; loadedKey = emp + '|' + date;
+  lines = r.lines.filter(l => l.code !== 'BREAK').map(l => ({ req: l.req, mold: l.mold, code: l.code, detail: l.detail, start: l.start, end: l.end, rest: l.rest, auto: l.auto, cat: l.cat || 'N', otStart: l.otStart, otEnd: l.otEnd }));
+  if (!lines.length) lines = [blank()];
+  $('#dtype').value = d ? d.dtype || 'N' : 'N'; $('#remark').value = d ? d.remark : ''; $('#q').value = d ? d.quality || 'ok' : 'ok'; $('#qn').value = d ? d.qNote : ''; $('#s').value = d ? d.safety || 'ok' : 'ok'; $('#sn').value = d ? d.sNote : '';
+  setStatus(d ? d.status : 'none'); renderLines();
+  if (d) toast('โหลดรายงานเดิมแล้ว (' + r.lines.length + ' รายการ)');
+}
+$('#emp').addEventListener('input', () => { loadedKey = ''; const E = showEmp(); if (E && $('#emp').value.replace(/\D/g, '').length >= 5) run(loadDay); });
+$('#emp').addEventListener('change', () => { showEmp(); run(loadDay); });
+function dateInput(sel, onOk) {
+  const el = $(sel);
+  el.addEventListener('input', () => { el.value = dmask(el.value, 8); if (el.value.length === 8) { if (d2iso(el.value)) onOk(); else toast('วันที่ไม่ถูกต้อง ใช้รูปแบบ ววดดปปปป เช่น 10122026', true); } });
+  el.addEventListener('change', () => { if (el.value && !d2iso(el.value)) toast('วันที่ไม่ถูกต้อง ใช้รูปแบบ ววดดปปปป เช่น 10122026', true); else if (el.value) onOk(); });
+}
+dateInput('#date', () => { loadedKey = ''; run(loadDay); });
+$('#save').onclick = function () {
+  run(async () => {
+    const E = curEmp(), emp = E ? E.c : '', date = dget('#date'); if (!emp || !date) throw new Error('ใส่รหัสพนักงานให้ถูกต้องและใส่วันที่ (ววดดปปปป) ก่อน');
+    const used = lines.filter(l => l.code || l.detail || l.end || l.req || l.mold);
+    if (!used.length) throw new Error('ยังไม่มีรายการงาน');
+    used.forEach((l, i) => { if (!l.code) throw new Error('รายการที่ ' + (i + 1) + ': ใส่ Work Code'); if (mins(l.start) == null || mins(l.end) == null) throw new Error('รายการที่ ' + (i + 1) + ': ใส่เวลา START/END'); });
+    const rep = { date: date, emp: emp, dtype: $('#dtype').value, remark: $('#remark').value, quality: $('#q').value, qNote: $('#qn').value, safety: $('#s').value, sNote: $('#sn').value,
+      lines: used.map(l => Object.assign({}, l, { man: lineMan(l), ot: lineOt(l), auto: parseFloat(l.auto) || 0 })) };
+    const r = await post({ action: 'saveday', rep: rep }); saveHist(used.map(l => l.detail));
+    toast('บันทึกแล้ว · Man ' + r.man + ' H · OT ' + r.ot + ' h' + (r.by ? ' (โดย ' + r.by + ')' : '')); setStatus('open');
+  }, this);
+};
+
+/* ---------- แท็บรายงานประจำวัน (ตรวจ/อนุมัติ) ---------- */
+const stTxt = { open: 'รอตรวจ', checked: 'ตรวจแล้ว', approved: 'อนุมัติแล้ว' };
+async function loadList() {
+  const date = dget('#d2'); if (!date) return;
+  const r = await get({ action: 'daysum', date: date }); $('#c2').textContent = r.days.length + ' รายงาน';
+  $('#dt tbody').innerHTML = r.days.map(d => '<tr data-k="' + esc(d.key) + '"><td>' + esc(d.emp) + ' · ' + esc(d.name) + '</td><td>' + esc(d.lines) + '</td><td class="num">' + esc(d.man) + '</td><td class="num">' + esc(d.ot) + '</td>' +
+    '<td><span class="chip ' + esc(d.status) + '">' + (stTxt[d.status] || d.status) + '</span></td><td>' + esc(d.checkedBy) + '</td><td>' + esc(d.approvedBy) + '</td><td style="white-space:nowrap">' +
+    (d.status === 'open' ? '<button class="b s" data-s="checked">ตรวจ</button> ' : '') + (d.status === 'checked' ? '<button class="b s" data-s="approved">อนุมัติ</button> ' : '') +
+    (d.status !== 'open' ? '<button class="b s" data-s="open">ปลดล็อก</button> ' : '') + '<button class="b d" data-del>ลบ</button></td></tr>').join('') || '<tr><td colspan="8" class="mut">ไม่มีรายงานในวันนี้</td></tr>';
+}
+$('#r2').onclick = function () { run(loadList, this); };
+dateInput('#d2', () => run(loadList));
+$('#dt').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.closest('tr').dataset.k;
+  run(async () => {
+    if (b.dataset.del != null) { if (!confirm('ลบรายงาน ' + k + ' ?')) return; await post({ action: 'delday', dkey: k }); toast('ลบแล้ว'); }
+    else { await post({ action: 'setstatus', dkey: k, status: b.dataset.s }); toast('อัปเดตสถานะแล้ว'); }
+    await loadList();
+  }, b);
+});
+
+/* ---------- แท็บสรุปรายเดือน ---------- */
+async function loadMonth() {
+  const mv = $('#mo').value, mm = /^(\d\d)(\d{4})$/.exec(mv); if (!mm || +mm[1] < 1 || +mm[1] > 12) throw new Error('ใส่เดือนเป็น ดดปปปป เช่น 122026');
+  const r = await get({ action: 'summary', month: mm[2] + '-' + mm[1], emp: $('#e3').value, pin: pin() });
+  $('#mt tbody').innerHTML = r.emp.map(o => '<tr><td>' + esc(o.emp) + ' · ' + esc(o.name) + '</td><td class="num">' + o.days + '</td><td class="num">' + o.man + '</td><td class="num">' + o.auto + '</td><td class="num">' + o.ot + '</td><td>' + o.checked + ' / ' + o.approved + '</td><td>' +
+    Object.keys(o.groups).map(g => esc(g) + ' ' + o.groups[g]).join(' · ') + '</td></tr>').join('') || '<tr><td colspan="7" class="mut">ไม่มีข้อมูลเดือนนี้</td></tr>';
+}
+$('#r3').onclick = function () { run(loadMonth, this); };
+
+/* ---------- เริ่มต้น ---------- */
+$('#tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (!t) return; document.querySelectorAll('nav button,section').forEach(x => x.classList.remove('on')); e.target.classList.add('on'); $('#' + t).classList.add('on'); if (t === 't2') run(loadList); });
+async function init() {
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Bangkok' });
+  dset('#date', today); dset('#d2', today); $('#mo').value = today.slice(5, 7) + today.slice(0, 4);
+  $('#mo').addEventListener('input', e => { e.target.value = dmask(e.target.value, 6); });
+  const c = $('#conn');
+  if (!GS && /PASTE_WEB_APP/.test(API_URL)) { c.textContent = 'ยังไม่ได้ใส่ API_URL ในไฟล์ index.html'; return; }
+  c.style.background = '#fff3d6'; c.style.color = '#8a5a00'; c.textContent = 'กำลังเชื่อมต่อเซิร์ฟเวอร์…';
+  let off = '';
+  try { M = await get({ action: 'master' }); if (!M.emp || !M.emp.length) throw new Error('ชีต "พนักงาน" ว่าง — ให้รัน setup ใน Apps Script ก่อน'); }
+  catch (err) { off = err.message || String(err); M = fallbackMaster(); }
+  if (off) {
+    c.style.background = '#fff3d6'; c.style.color = '#8a5a00';
+    c.innerHTML = '⚠ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (' + esc(off) + ') — ใช้รายชื่อสำรองในไฟล์ เลือก/ค้นหาได้ แต่ยังบันทึกไม่ได้จนกว่าจะเชื่อมต่อ (ให้เปิดไฟล์จากลิงก์ GitHub Pages ไม่ใช่หน้าพรีวิว) &nbsp;<button class="b s" id="retry">ลองใหม่</button>';
+    $('#retry').onclick = () => init().catch(fail);
+  } else { c.style.background = '#d8f0e2'; c.style.color = '#0b6e4f'; c.textContent = '✓ เชื่อมต่อแล้ว · พนักงาน ' + M.emp.length + ' คน · เซิร์ฟเวอร์ ' + (M.ver || ''); }
+  const opts = M.emp.slice().sort((a, b) => a.c.localeCompare(b.c)).map(e => '<option value="' + esc(e.c) + '">' + esc(e.c) + ' · ' + esc(e.n) + '</option>').join('');
+  $('#e3').innerHTML = '<option value="">ทุกคน (ต้องใช้ PIN ถ้าเปิดสิทธิ์)</option>' + opts;
+  showEmp();
+  if (!lines.length) lines = [blank()]; renderLines(); setStatus(status === 'open' && lines.length ? 'none' : status);
+}
+function fail(e) { const c = $('#conn'); c.style.background = '#fde4e1'; c.style.color = '#b3261e'; c.innerHTML = '✗ เชื่อมต่อไม่สำเร็จ: <b>' + esc(e.message || e) + '</b> &nbsp;<button class="b s" id="retry">ลองใหม่</button>'; $('#retry').onclick = () => init().catch(fail); }
+init().catch(fail);
+$('#emp').addEventListener('focus', () => { if (!M.emp.length && !/กำลัง/.test($('#conn').textContent)) init().catch(fail); });
+window.__ready = init;
+</script>
+</body>
+</html>
