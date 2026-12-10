@@ -44,6 +44,11 @@ td input,td select{width:100%}
 .mut{color:var(--mut);font-size:13px}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .w-t{min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+.br{display:flex;gap:6px;align-items:center;margin-bottom:6px}.br span{color:var(--mut)}
+.qs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;margin-top:12px;overflow:hidden}
+.qb{padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}.qb+.qb{border-left:1px solid var(--line)}
+.qh{font-size:12px;color:var(--mut)}.qb select,.qb input{width:100%}
+[data-f=detail]{text-transform:uppercase}
 #pop{position:fixed;z-index:30;display:none;background:#fff;border:1px solid var(--g);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #pop div{padding:8px 10px;border-bottom:1px solid #eee;cursor:pointer;font-size:14px;line-height:1.3}
 #pop div:last-child{border-bottom:0}
@@ -90,21 +95,29 @@ td input,td select{width:100%}
   <div class="card"><div class="row">
     <div class="f">รหัสพนักงาน (พิมพ์เฉพาะตัวเลข)<input id="emp" inputmode="numeric" maxlength="5" placeholder="เช่น 00899" autocomplete="off" style="width:170px;font-size:18px;font-weight:700"></div><div class="f">ชื่อพนักงาน<b id="ename" style="font-size:16px;color:var(--mut);min-height:24px;line-height:32px">—</b></div>
     <div class="f">วันที่<input id="date" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป" autocomplete="off" style="width:130px"></div>
-    <div class="f">ประเภทวัน<select id="dtype"><option value="N">วันทำงานปกติ</option><option value="H">วันหยุด</option></select></div>
+    <div class="f">ประเภทวัน<select id="dtype"><option value="N">วันทำงานปกติ</option><option value="H">วันหยุด (ทำงานเป็น OT)</option><option value="O">OT (นอกเวลากะ)</option></select></div>
     <div class="f">สถานะ<span id="st" class="chip open">ใหม่</span></div>
   </div></div>
+  <div class="card"><div class="row">
+    <div class="f">กะการทำงาน<select id="shift"><option value="">— เลือกกะ —</option><option value="D">Day Time (ปกติ) 08:30-17:30</option><option value="M">Morning (กะเช้า) 06:00-15:00</option><option value="A">Afternoon (กะบ่าย) 14:30-23:30</option><option value="N">Night (กะดึก) 23:00-07:30</option><option value="C">กำหนดเอง</option></select></div>
+    <div class="f">เวลาเข้างาน<input id="sIn" class="w-t" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off"></div>
+    <div class="f">เวลาออกงาน<input id="sOut" class="w-t" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off"></div>
+    <div class="f">ค่ากะ<b id="sAllow" style="font-size:16px;color:var(--ink);line-height:32px">—</b></div>
+    <button class="b s" id="applyShift" type="button">ใส่เวลากะในรายการแรก</button>
+  </div>
+  <div style="margin-top:12px"><div class="mut" style="margin-bottom:6px">เวลาพัก (ตามกะ แก้ไขได้ เพิ่มได้) · ระบบหักจากชั่วโมงทำงานให้อัตโนมัติ</div><div id="brs"></div><div class="row" style="margin-top:4px"><button class="b s" id="addBr" type="button">+ เวลาพัก</button><span class="mut" id="brTot"></span></div></div></div>
   <div class="card">
     <div class="tw"><table id="lt"><thead><tr>
-      <th>#</th><th>Request No.</th><th>Mold No.</th><th>Work Code</th><th>Work detail</th><th>START</th><th>END</th><th>REST (นาที)</th><th>Auto run (H)</th><th>Cat.</th><th>OT START</th><th>OT END</th><th>Man (H)</th><th></th></tr></thead><tbody></tbody></table></div>
+      <th>#</th><th>Request No.</th><th>Mold No.</th><th>Work Code</th><th>Work detail</th><th>START</th><th>END</th><th>พัก (นาที)</th><th>Auto run (H)</th><th>Cat.</th><th>OT START</th><th>OT END</th><th>Man (H)</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="row" style="margin-top:10px"><button class="b s" id="add">+ เพิ่มรายการ</button></div>
     <div class="tot"><span>Man Work <b id="tm">0</b> H</span><span>Auto run <b id="ta">0</b> H</span><span class="o">OT <b id="to">0</b> h</span></div>
   </div>
   <div class="card"><div class="row">
     <div class="f" style="flex:2;min-width:220px">Remark<input id="remark"></div>
-    <div class="f">Quality<select id="q"><option value="ok">OK</option><option value="ng">NG</option></select></div>
-    <div class="f" style="flex:1;min-width:160px">Quality note<input id="qn"></div>
-    <div class="f">Safety<select id="s"><option value="ok">OK</option><option value="ng">NG</option></select></div>
-    <div class="f" style="flex:1;min-width:160px">Safety note<input id="sn"></div>
+  </div>
+  <div class="qs">
+    <div class="qb"><div class="qh">Safety</div><select id="s"><option value="ok">OK</option><option value="ng">NG</option></select><input id="sn" placeholder="ระบุรายละเอียด Safety NG" style="display:none" autocomplete="off"></div>
+    <div class="qb"><div class="qh">Quality</div><select id="q"><option value="ok">OK</option><option value="ng">NG</option></select><input id="qn" placeholder="ระบุรายละเอียด Quality NG" style="display:none" autocomplete="off"></div>
   </div>
   <div class="row" style="margin-top:14px"><button class="b" id="save">บันทึกรายงาน</button><span class="mut" id="hint">บันทึกซ้ำวันเดิมได้ ระบบจะแทนที่ข้อมูลเดิม</span></div></div>
 </section>
@@ -147,7 +160,7 @@ async function run(fn, btn) { if (busy) return; busy = true; if (btn) btn.disabl
 const mins = t => { const m = /^(\d{1,2}):(\d\d)$/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
 function dur(s, e) { const a = mins(s), b = mins(e); if (a == null || b == null) return 0; let d = b - a; if (d < 0) d += 1440; return d / 60; }
 const lineMan = l => Math.max(0, r2(dur(l.start, l.end) - (parseFloat(l.rest) || 0) / 60));
-const lineOt = l => r2(dur(l.otStart, l.otEnd));
+const lineOt = l => { if (mins(l.otStart) == null || mins(l.otEnd) == null) return 0; return Math.max(0, r2((dur(l.otStart, l.otEnd) * 60 - ovl(l.otStart, l.otEnd)) / 60)); };
 function totals() { let m = 0, a = 0, o = 0; lines.forEach(l => { m += lineMan(l); a += parseFloat(l.auto) || 0; o += lineOt(l); }); $('#tm').textContent = r2(m); $('#ta').textContent = r2(a); $('#to').textContent = r2(o); }
 
 /* ---------- รูปแบบกรอก: เวลา 24 ชม. / วันที่ ววดดปปปป / Request No. ---------- */
@@ -170,14 +183,17 @@ const dget = sel => d2iso($(sel).value), dset = (sel, iso) => { $(sel).value = i
 const pop = document.createElement('div'); pop.id = 'pop'; document.body.appendChild(pop);
 let popEl = null, popItems = [], popIdx = -1, popHide = 0;
 const HK = 'dw-detail-hist';
-function hist() { try { return JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) { return []; } }
-function saveHist(arr) { try { const h = hist(); arr.forEach(x => { x = (x || '').trim(); if (x) { const i = h.indexOf(x); if (i >= 0) h.splice(i, 1); h.unshift(x); } }); localStorage.setItem(HK, JSON.stringify(h.slice(0, 150))); } catch (e) {} }
+function hist() { try { return JSON.parse(localStorage.getItem(HK) || '[]').map(x => typeof x === 'string' ? { t: x.toUpperCase(), c: '' } : x); } catch (e) { return []; } }
+function saveHist(ls) { try { const h = hist(); ls.forEach(l => { const t = (l.detail || '').trim().toUpperCase(); if (!t) return; const c = l.code || '', i = h.findIndex(x => x.t === t && x.c === c); if (i >= 0) h.splice(i, 1); h.unshift({ t: t, c: c }); }); localStorage.setItem(HK, JSON.stringify(h.slice(0, 200))); } catch (e) {} }
+const PF = f => f === 'mold' || f === 'code' || f === 'detail' || f === 'otStart' || f === 'otEnd';
 function candidates(f, l) {
+  if (f === 'otStart' || f === 'otEnd') return otCands();
   if (f === 'mold') return M.mold.map(m => ({ v: String(m[1]), t: String(m[0] == null ? '' : m[0]) }));
   if (f === 'code') return M.code.map(k => ({ v: k.c, t: k.d }));
-  const out = [], seen = {}, add = (v, t) => { if (v && !seen[v]) { seen[v] = 1; out.push({ v: v, t: t }); } };
+  const out = [], seen = {}, add = (v, t) => { v = (v || '').toUpperCase(); if (v && !seen[v]) { seen[v] = 1; out.push({ v: v, t: t }); } };
+  const H = hist(); H.filter(h => h.c === l.code).forEach(h => add(h.t, 'เคยกรอก · ' + h.c));
+  H.filter(h => h.c !== l.code).forEach(h => add(h.t, 'เคยกรอก' + (h.c ? ' · ' + h.c : '')));
   const k = M.code.filter(x => x.c === l.code)[0]; if (k) add(k.d, 'ตาม Work Code ' + k.c);
-  hist().forEach(h => add(h, 'เคยกรอก')); M.code.forEach(x => add(x.d, x.c));
   return out;
 }
 function search(list, q) {
@@ -206,11 +222,11 @@ function codeSet(tr, l) {
   const k = M.code.filter(x => x.c === l.code)[0]; if (!k) return;
   const cs = catsOf(l.code); if (cs.indexOf(l.cat) < 0) l.cat = cs[0];
   tr.querySelector('[data-f=cat]').innerHTML = cs.map(c => '<option' + (c === l.cat ? ' selected' : '') + '>' + c + '</option>').join('');
-  if (!l.detail) { l.detail = k.d; tr.querySelector('[data-f=detail]').value = k.d; }
 }
 function pick(i) {
   const el = popEl, x = popItems[i]; if (!el || !x) return;
   const tr = el.closest('tr'), f = el.dataset.f, l = lines[+tr.dataset.i];
+  if (x.p) { pickOt(tr, l, x.p); hidePop(); return; }
   el.value = x.v; l[f] = x.v; hidePop();
   if (f === 'code') { codeSet(tr, l); const d = tr.querySelector('[data-f=detail]'); if (d) d.focus(); }
   else if (f === 'mold') { const c = tr.querySelector('[data-f=code]'); if (c && !l.code) c.focus(); }
@@ -220,16 +236,16 @@ pop.addEventListener('click', e => { const d = e.target.closest('[data-k]'); if 
 addEventListener('resize', placePop); addEventListener('scroll', placePop, true);
 
 /* ---------- ตารางรายการงาน ---------- */
-const blank = () => ({ req: '', mold: '', code: '', detail: '', start: '08:00', end: '', rest: '', auto: '', cat: 'N', otStart: '', otEnd: '' });
+const blank = () => ({ req: '', mold: '', code: '', detail: '', start: day.sIn || '', end: '', rest: '', restM: false, auto: '', cat: 'N', otStart: '', otEnd: '' });
 const catsOf = c => { const x = M.code.filter(k => k.c === c)[0]; return (x ? x.cats : 'N,R,M,O').split(',').map(s => s.trim()).filter(Boolean); };
 function renderLines() {
-  const tb = $('#lt tbody');
-  const labs = ['', 'Request No.', 'Mold No.', 'Work Code', 'Work detail', 'START', 'END', 'REST (นาที)', 'Auto run (H)', 'Cat.', 'OT START', 'OT END', 'Man (H)', ''];
+  const tb = $('#lt tbody'); lines.forEach(autoRest);
+  const labs = ['', 'Request No.', 'Mold No.', 'Work Code', 'Work detail', 'START', 'END', 'พัก (นาที)', 'Auto run (H)', 'Cat.', 'OT START', 'OT END', 'Man (H)', ''];
   tb.innerHTML = lines.map((l, i) => '<tr data-i="' + i + '"><td>' + (i + 1) + '</td>' +
     '<td><input class="w-m" data-f="req" inputmode="numeric" maxlength="9" placeholder="260112/05" autocomplete="off" value="' + esc(l.req) + '"></td>' +
     '<td><input class="w-m" data-f="mold" autocomplete="off" placeholder="พิมพ์เพื่อค้นหา" value="' + esc(l.mold) + '"></td>' +
     '<td><input class="w-m" data-f="code" autocomplete="off" placeholder="พิมพ์เพื่อค้นหา" value="' + esc(l.code) + '"></td>' +
-    '<td><input class="w-l" data-f="detail" autocomplete="off" placeholder="พิมพ์เพื่อค้นหา / เลือก" value="' + esc(l.detail) + '"></td>' +
+    '<td><input class="w-l" data-f="detail" autocomplete="off" placeholder="พิมพ์รายละเอียด (ตัวพิมพ์ใหญ่)" value="' + esc((l.detail || '').toUpperCase()) + '"></td>' +
     '<td><input class="w-t" data-f="start" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" value="' + esc(fmtT(l.start)) + '"></td>' +
     '<td><input class="w-t" data-f="end" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" value="' + esc(fmtT(l.end)) + '"></td>' +
     '<td><input class="w-s" type="number" min="0" step="5" data-f="rest" value="' + esc(l.rest) + '"></td>' +
@@ -247,9 +263,11 @@ $('#lt').addEventListener('input', e => {
   const l = lines[+tr.dataset.i]; let v = el.value;
   if (f === 'req') { v = maskReq(v, /^delete/.test(e.inputType || '')); el.value = v; }
   else if (TF.indexOf(f) >= 0) { v = maskTime(v); el.value = v; }
+  else if (f === 'detail') { const pos = el.selectionStart; v = el.value.toUpperCase(); if (v !== el.value) { el.value = v; try { el.setSelectionRange(pos, pos); } catch (x) {} } }
   l[f] = v;
-  if (f === 'mold' || f === 'code' || f === 'detail') showPop(el);
-  tr.querySelector('[data-m]').textContent = lineMan(l); totals();
+  if (f === 'rest') l.restM = v !== '';
+  if (PF(f)) showPop(el);
+  refreshRows();
 });
 $('#lt').addEventListener('change', e => {
   const el = e.target, tr = el.closest('tr'), f = el.dataset.f; if (!tr || !f) return; const l = lines[+tr.dataset.i];
@@ -257,14 +275,14 @@ $('#lt').addEventListener('change', e => {
     const n = normTime(el.value);
     if (n === null) { toast('เวลาไม่ถูกต้อง (ใช้ 24 ชม. เช่น 08:30, 17:45)', true); el.value = ''; l[f] = ''; }
     else { el.value = n; l[f] = n; }
-    tr.querySelector('[data-m]').textContent = lineMan(l); totals();
+    refreshRows();
   } else if (f === 'code') {
     const k = M.code.filter(x => x.c.toLowerCase() === el.value.trim().toLowerCase())[0];
     if (k) { el.value = k.c; l.code = k.c; codeSet(tr, l); }
   }
 });
-$('#lt').addEventListener('focusin', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 'mold' || f === 'code' || f === 'detail') { clearTimeout(popHide); showPop(e.target); } });
-$('#lt').addEventListener('focusout', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 'mold' || f === 'code' || f === 'detail') popHide = setTimeout(() => { if (popEl === e.target) hidePop(); }, 220); });
+$('#lt').addEventListener('focusin', e => { const f = e.target.dataset && e.target.dataset.f; if (PF(f)) { clearTimeout(popHide); showPop(e.target); } });
+$('#lt').addEventListener('focusout', e => { const f = e.target.dataset && e.target.dataset.f; if (PF(f)) popHide = setTimeout(() => { if (popEl === e.target) hidePop(); }, 220); });
 $('#lt').addEventListener('keydown', e => {
   if (!popEl || e.target !== popEl || pop.style.display === 'none') return;
   if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
@@ -275,16 +293,120 @@ $('#lt').addEventListener('keydown', e => {
 $('#lt').addEventListener('click', e => { if (!e.target.matches('[data-x]')) return; lines.splice(+e.target.closest('tr').dataset.i, 1); if (!lines.length) lines.push(blank()); renderLines(); });
 $('#add').onclick = () => { const p = lines[lines.length - 1], n = blank(); if (p && p.end) n.start = p.end; lines.push(n); renderLines(); };
 
+/* ---------- กะการทำงาน / เวลาพัก / OT ---------- */
+const SHIFTS = {
+  D: { n: 'Day Time (ปกติ)', in: '08:30', out: '17:30', br: [['12:00', '13:00']], a: 0 },
+  M: { n: 'Morning Shift (กะเช้า)', in: '06:00', out: '15:00', br: [['08:00', '08:30'], ['12:00', '12:30']], a: 25 },
+  A: { n: 'Afternoon Shift (กะบ่าย)', in: '14:30', out: '23:30', br: [['17:30', '18:30']], a: 40 },
+  N: { n: 'Night Shift (กะดึก)', in: '23:00', out: '07:30', br: [['01:00', '02:00']], a: 65 }
+};
+const OTP = [   // g: H = วันหยุด, D/M/A = วันปกติตามกะ
+  { g: 'H', n: 'วันหยุด', s: '07:00', e: '19:00', br: [['12:00', '13:00'], ['15:00', '15:20']] },
+  { g: 'H', n: 'วันหยุด', s: '06:00', e: '19:00', br: [['08:30', '09:00'], ['12:00', '12:50']] },
+  { g: 'H', n: 'วันหยุด (กะดึก)', s: '18:30', e: '06:30', br: [['00:00', '01:20']] },
+  { g: 'D', n: 'Day Time (ปกติ)', s: '17:30', e: '18:00', br: [] },
+  { g: 'D', n: 'Day Time (ปกติ)', s: '17:30', e: '19:20', br: [['17:30', '17:50']] },
+  { g: 'D', n: 'Day Time (ปกติ)', s: '18:00', e: '20:00', br: [] },
+  { g: 'D', n: 'Day Time (ปกติ)', s: '18:00', e: '21:00', br: [] },
+  { g: 'D', n: 'Day Time (ปกติ)', s: '18:00', e: '23:00', br: [] },
+  { g: 'M', n: 'กะเช้า', s: '15:30', e: '17:30', br: [] },
+  { g: 'M', n: 'กะเช้า', s: '15:30', e: '21:00', br: [['17:30', '18:00']] },
+  { g: 'A', n: 'กะบ่าย', s: '08:30', e: '14:30', br: [['12:00', '13:00']] }
+];
+let day = { shift: 'D', sIn: SHIFTS.D.in, sOut: SHIFTS.D.out, breaks: SHIFTS.D.br.map(p => p.slice()) };
+function ovlB(s, e, brs) {   // นาทีพักที่ทับกับช่วง s-e (รองรับข้ามเที่ยงคืน)
+  const a = mins(s), b0 = mins(e); if (a == null || b0 == null || a === b0) return 0;
+  const b = b0 < a ? b0 + 1440 : b0; let t = 0;
+  brs.forEach(p => { const x = mins(p[0]), y0 = mins(p[1]); if (x == null || y0 == null || x === y0) return; const y = y0 < x ? y0 + 1440 : y0;
+    [-1440, 0, 1440].forEach(k => { t += Math.max(0, Math.min(b, y + k) - Math.max(a, x + k)); }); });
+  return t;
+}
+const ovl = (s, e) => ovlB(s, e, day.breaks);
+function autoRest(l) { if (!l.restM) { const v = ovl(l.start, l.end); l.rest = v ? String(v) : ''; } }
+const fmtH = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2) + ' ชม.'; };
+const presetHours = p => Math.max(0, (dur(p.s, p.e) * 60 - ovlB(p.s, p.e, p.br)) / 60);
+function otCands() {
+  const dt = $('#dtype').value, sh = day.shift;
+  return OTP.filter(p => dt === 'H' ? p.g === 'H' : (p.g !== 'H' && (sh === 'D' || sh === 'M' || sh === 'A' ? p.g === sh : true)))
+    .map(p => ({ v: p.s + '-' + p.e, t: fmtH(presetHours(p)) + ' · ' + p.n + (p.br.length ? ' · พัก ' + p.br.map(b => b[0] + '-' + b[1]).join(', ') : ''), p: p }));
+}
+function pickOt(tr, l, p) {
+  l.otStart = p.s; l.otEnd = p.e;
+  tr.querySelector('[data-f=otStart]').value = p.s; tr.querySelector('[data-f=otEnd]').value = p.e;
+  p.br.forEach(b => { if (!day.breaks.some(x => x[0] === b[0] && x[1] === b[1])) day.breaks.push(b.slice()); });
+  renderBr(); refreshRows();
+}
+function refreshRows() {
+  document.querySelectorAll('#lt tbody tr').forEach(tr => {
+    const l = lines[+tr.dataset.i]; if (!l) return; autoRest(l);
+    const r = tr.querySelector('[data-f=rest]'); if (r && document.activeElement !== r) r.value = l.rest;
+    tr.querySelector('[data-m]').textContent = lineMan(l);
+  });
+  totals();
+}
+function brTotal() { let t = 0; day.breaks.forEach(p => { const x = mins(p[0]), y = mins(p[1]); if (x != null && y != null && x !== y) t += y > x ? y - x : y + 1440 - x; }); $('#brTot').textContent = t ? 'พักรวม ' + t + ' นาที (' + r2(t / 60) + ' ชม.)' : ''; }
+function renderBr() {
+  $('#brs').innerHTML = day.breaks.map((p, i) => '<div class="br" data-k="' + i + '"><input class="w-t" data-b="0" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" value="' + esc(p[0]) + '"><span>–</span><input class="w-t" data-b="1" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" value="' + esc(p[1]) + '"><button class="b d" type="button" data-bx>✕</button></div>').join('') || '<div class="mut">ไม่มีเวลาพัก</div>';
+  brTotal();
+}
+function syncShiftUI() {
+  $('#shift').value = day.shift; $('#sIn').value = day.sIn; $('#sOut').value = day.sOut;
+  const S = SHIFTS[day.shift]; $('#sAllow').textContent = S ? (S.a ? S.a + ' บาท' : 'ไม่มี') : '—'; renderBr();
+}
+function setDayShift(k) { const S = SHIFTS[k]; day = { shift: k, sIn: S.in, sOut: S.out, breaks: S.br.map(p => p.slice()) }; }
+const serBr = () => day.breaks.filter(p => mins(p[0]) != null && mins(p[1]) != null && p[0] !== p[1]).map(p => p[0] + '-' + p[1]).join(';');
+const parseBr = v => String(v || '').split(';').map(x => x.split('-')).filter(p => p.length === 2 && mins(p[0]) != null && mins(p[1]) != null).map(p => [fmtT(p[0]), fmtT(p[1])]);
+function fillFirst() {
+  const l = lines[0];
+  if (!l || mins(day.sIn) == null || mins(day.sOut) == null) { toast('ใส่เวลาเข้างาน-ออกงานก่อน', true); return; }
+  if ($('#dtype').value === 'N') { l.start = day.sIn; l.end = day.sOut; l.restM = false; }
+  else { l.otStart = day.sIn; l.otEnd = day.sOut; l.start = ''; l.end = ''; l.rest = ''; l.restM = false; }
+  renderLines();
+}
+$('#shift').addEventListener('change', e => {
+  const v = e.target.value; day.shift = v; const S = SHIFTS[v];
+  if (S) { day.sIn = S.in; day.sOut = S.out; day.breaks = S.br.map(p => p.slice()); const l = lines[0]; if (l && !l.end && !l.otEnd) fillFirst(); }
+  syncShiftUI(); refreshRows();
+});
+['#sIn', '#sOut'].forEach(sel => {
+  const el = $(sel);
+  el.addEventListener('input', () => { el.value = maskTime(el.value); });
+  el.addEventListener('change', () => {
+    const n = normTime(el.value); if (n === null) { toast('เวลาไม่ถูกต้อง (ใช้ 24 ชม. เช่น 08:30)', true); el.value = ''; } else el.value = n;
+    day.sIn = $('#sIn').value; day.sOut = $('#sOut').value;
+    const S = SHIFTS[day.shift]; if (S && (S.in !== day.sIn || S.out !== day.sOut)) day.shift = 'C';
+    syncShiftUI();
+  });
+});
+$('#applyShift').onclick = fillFirst;
+$('#brs').addEventListener('input', e => { const el = e.target, row = el.closest('.br'); if (!row || el.dataset.b == null) return; el.value = maskTime(el.value); day.breaks[+row.dataset.k][+el.dataset.b] = el.value; refreshRows(); brTotal(); });
+$('#brs').addEventListener('change', e => {
+  const el = e.target, row = el.closest('.br'); if (!row || el.dataset.b == null) return;
+  const n = normTime(el.value); if (n === null) { toast('เวลาไม่ถูกต้อง (ใช้ 24 ชม.)', true); el.value = ''; } else el.value = n;
+  day.breaks[+row.dataset.k][+el.dataset.b] = el.value; refreshRows(); brTotal();
+});
+$('#brs').addEventListener('click', e => { if (!e.target.matches('[data-bx]')) return; day.breaks.splice(+e.target.closest('.br').dataset.k, 1); renderBr(); refreshRows(); });
+$('#addBr').onclick = () => { day.breaks.push(['', '']); renderBr(); const i = $('#brs').querySelectorAll('.br input'); if (i.length >= 2) i[i.length - 2].focus(); };
+function syncQS() {
+  [['s', 'sn'], ['q', 'qn']].forEach(a => { const ng = $('#' + a[0]).value === 'ng', n = $('#' + a[1]); n.style.display = ng ? '' : 'none'; if (!ng) n.value = ''; $('#' + a[0]).style.color = ng ? 'var(--red)' : ''; $('#' + a[0]).style.fontWeight = ng ? '700' : ''; });
+}
+$('#s').addEventListener('change', () => { syncQS(); if ($('#s').value === 'ng') $('#sn').focus(); });
+$('#q').addEventListener('change', () => { syncQS(); if ($('#q').value === 'ng') $('#qn').focus(); });
+
 /* ---------- โหลด/บันทึกรายงานวัน ---------- */
 function setStatus(s) { status = s || 'open'; const t = { open: 'รอตรวจ', checked: 'ตรวจแล้ว', approved: 'อนุมัติแล้ว', none: 'ใหม่' }; const c = $('#st'); c.textContent = t[s] || 'ใหม่'; c.className = 'chip ' + (s || 'open'); }
 async function loadDay() {
   const E = curEmp(), emp = E ? E.c : '', date = dget('#date'); if (!emp || !date) return;
   if (emp + '|' + date === loadedKey) return;
   const r = await get({ action: 'days', from: date, to: date, emp: emp }), d = r.days[0]; loadedKey = emp + '|' + date;
+  if (d && (d.shift || d.breaks)) day = { shift: d.shift || '', sIn: fmtT(d.sIn), sOut: fmtT(d.sOut), breaks: parseBr(d.breaks) };
+  else if (d) day = { shift: '', sIn: '', sOut: '', breaks: [] };
+  else setDayShift('D');
   lines = r.lines.filter(l => l.code !== 'BREAK').map(l => ({ req: l.req, mold: l.mold, code: l.code, detail: l.detail, start: l.start, end: l.end, rest: l.rest, auto: l.auto, cat: l.cat || 'N', otStart: l.otStart, otEnd: l.otEnd }));
   if (!lines.length) lines = [blank()];
+  lines.forEach(l => { l.detail = (l.detail || '').toUpperCase(); l.restM = (parseFloat(l.rest) || 0) !== ovl(l.start, l.end); });
   $('#dtype').value = d ? d.dtype || 'N' : 'N'; $('#remark').value = d ? d.remark : ''; $('#q').value = d ? d.quality || 'ok' : 'ok'; $('#qn').value = d ? d.qNote : ''; $('#s').value = d ? d.safety || 'ok' : 'ok'; $('#sn').value = d ? d.sNote : '';
-  setStatus(d ? d.status : 'none'); renderLines();
+  syncQS(); syncShiftUI(); setStatus(d ? d.status : 'none'); renderLines();
   if (d) toast('โหลดรายงานเดิมแล้ว (' + r.lines.length + ' รายการ)');
 }
 $('#emp').addEventListener('input', () => { loadedKey = ''; const E = showEmp(); if (E && $('#emp').value.replace(/\D/g, '').length >= 5) run(loadDay); });
@@ -298,12 +420,14 @@ dateInput('#date', () => { loadedKey = ''; run(loadDay); });
 $('#save').onclick = function () {
   run(async () => {
     const E = curEmp(), emp = E ? E.c : '', date = dget('#date'); if (!emp || !date) throw new Error('ใส่รหัสพนักงานให้ถูกต้องและใส่วันที่ (ววดดปปปป) ก่อน');
-    const used = lines.filter(l => l.code || l.detail || l.end || l.req || l.mold);
+    const used = lines.filter(l => l.code || l.detail || l.end || l.otEnd || l.req || l.mold);
     if (!used.length) throw new Error('ยังไม่มีรายการงาน');
-    used.forEach((l, i) => { if (!l.code) throw new Error('รายการที่ ' + (i + 1) + ': ใส่ Work Code'); if (mins(l.start) == null || mins(l.end) == null) throw new Error('รายการที่ ' + (i + 1) + ': ใส่เวลา START/END'); });
-    const rep = { date: date, emp: emp, dtype: $('#dtype').value, remark: $('#remark').value, quality: $('#q').value, qNote: $('#qn').value, safety: $('#s').value, sNote: $('#sn').value,
-      lines: used.map(l => Object.assign({}, l, { man: lineMan(l), ot: lineOt(l), auto: parseFloat(l.auto) || 0 })) };
-    const r = await post({ action: 'saveday', rep: rep }); saveHist(used.map(l => l.detail));
+    used.forEach((l, i) => { if (!l.code) throw new Error('รายการที่ ' + (i + 1) + ': ใส่ Work Code'); const okN = mins(l.start) != null && mins(l.end) != null, okO = mins(l.otStart) != null && mins(l.otEnd) != null; if (!okN && !okO) throw new Error('รายการที่ ' + (i + 1) + ': ใส่เวลา START/END (หรือ OT START/OT END)'); });
+    if ($('#s').value === 'ng' && !$('#sn').value.trim()) throw new Error('Safety = NG ต้องระบุรายละเอียด');
+    if ($('#q').value === 'ng' && !$('#qn').value.trim()) throw new Error('Quality = NG ต้องระบุรายละเอียด');
+    const rep = { date: date, emp: emp, dtype: $('#dtype').value, shift: day.shift, sIn: day.sIn, sOut: day.sOut, breaks: serBr(), remark: $('#remark').value, quality: $('#q').value, qNote: $('#qn').value.trim(), safety: $('#s').value, sNote: $('#sn').value.trim(),
+      lines: used.map(l => Object.assign({}, l, { detail: (l.detail || '').toUpperCase(), start: l.start || '', end: l.end || '', man: lineMan(l), ot: lineOt(l), auto: parseFloat(l.auto) || 0 })) };
+    const r = await post({ action: 'saveday', rep: rep }); saveHist(used);
     toast('บันทึกแล้ว · Man ' + r.man + ' H · OT ' + r.ot + ' h' + (r.by ? ' (โดย ' + r.by + ')' : '')); setStatus('open');
   }, this);
 };
@@ -358,6 +482,7 @@ async function init() {
   const opts = M.emp.slice().sort((a, b) => a.c.localeCompare(b.c)).map(e => '<option value="' + esc(e.c) + '">' + esc(e.c) + ' · ' + esc(e.n) + '</option>').join('');
   $('#e3').innerHTML = '<option value="">ทุกคน (ต้องใช้ PIN ถ้าเปิดสิทธิ์)</option>' + opts;
   showEmp();
+  syncShiftUI(); syncQS();
   if (!lines.length) lines = [blank()]; renderLines(); setStatus(status === 'open' && lines.length ? 'none' : status);
 }
 function fail(e) { const c = $('#conn'); c.style.background = '#fde4e1'; c.style.color = '#b3261e'; c.innerHTML = '✗ เชื่อมต่อไม่สำเร็จ: <b>' + esc(e.message || e) + '</b> &nbsp;<button class="b s" id="retry">ลองใหม่</button>'; $('#retry').onclick = () => init().catch(fail); }
